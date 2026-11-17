@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Stepped Content
  * Description: Seamlessly organize your information into interactive steps.
- * Version: 1.0.8
+ * Version: 1.0.9
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/stepped-content/
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( function_exists( 'stp_fs' ) ) {
 	stp_fs()->set_basename( true, __FILE__ );
 } else {
-	define( 'STP_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.0.8' );
+	define( 'STP_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.0.9' );
 	define( 'STP_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'STP_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -50,6 +50,7 @@ if ( function_exists( 'stp_fs' ) ) {
 				add_action( 'enqueue_block_editor_assets', [ $this, 'enqueueBlockEditorAssets' ] );
 
 				add_filter( 'plugin_action_links', [ $this, 'pluginActionLinks' ], 10, 2 );
+				add_action( 'wp_ajax_stp_dismiss_bfcm_banner', [ $this, 'ajaxDismissBFCM' ] );
 				add_filter( 'default_title', [ $this, 'defaultTitle' ], 10, 2 );
 				add_filter( 'default_content', [ $this, 'defaultContent' ], 10, 2 );
 			}
@@ -91,6 +92,66 @@ if ( function_exists( 'stp_fs' ) ) {
 			}
 
 			/**
+			 * Checks whether the current user has dismissed the BFCM promotion in stp_options.
+			 *
+			 * @param int $user_id
+			 * @return bool
+			 */
+			public static function isBFCMPromotionDismissed( $user_id = 0 ) {
+				if ( ! $user_id ) {
+					$user_id = get_current_user_id();
+				}
+				if ( ! $user_id ) {
+					return false;
+				}
+				$options   = get_option( 'stp_options', [] );
+				$dismissed = isset( $options['bfcm_2026_dismissed'] ) && is_array( $options['bfcm_2026_dismissed'] )
+					? $options['bfcm_2026_dismissed']
+					: [];
+				return in_array( (int) $user_id, array_map( 'intval', $dismissed ), true );
+			}
+
+			/**
+			 * Records the user dismissal inside the stp_options array in wp_options.
+			 *
+			 * @param int $user_id
+			 * @return bool
+			 */
+			public static function dismissBFCMPromotion( $user_id = 0 ) {
+				if ( ! $user_id ) {
+					$user_id = get_current_user_id();
+				}
+				if ( ! $user_id ) {
+					return false;
+				}
+				$options = get_option( 'stp_options', [] );
+				if ( ! is_array( $options ) ) {
+					$options = [];
+				}
+				$dismissed = isset( $options['bfcm_2026_dismissed'] ) && is_array( $options['bfcm_2026_dismissed'] )
+					? array_map( 'intval', $options['bfcm_2026_dismissed'] )
+					: [];
+				$user_id = (int) $user_id;
+				if ( ! in_array( $user_id, $dismissed, true ) ) {
+					$dismissed[] = $user_id;
+					$options['bfcm_2026_dismissed'] = array_values( array_unique( $dismissed ) );
+					update_option( 'stp_options', $options );
+				}
+				return true;
+			}
+
+			/**
+			 * Handles AJAX request to dismiss the BFCM promotional banner.
+			 *
+			 * @return void
+			 */
+			public function ajaxDismissBFCM() {
+				check_ajax_referer( 'stp_dismiss_bfcm', 'nonce' );
+				self::dismissBFCMPromotion();
+				wp_send_json_success();
+			}
+
+			/**
 			 * Filters the action links displayed on the plugins page for this plugin.
 			 * Adds a "Help & Demos" action link.
 			 *
@@ -103,6 +164,19 @@ if ( function_exists( 'stp_fs' ) ) {
 					$helpDemosLink = admin_url( 'tools.php?page=stepped-content#/pricing' );
 
 					$links['help-and-demos'] = sprintf( '<a href="%s" style="%s">%s</a>', $helpDemosLink, 'color:#FF7A00;font-weight:bold', __( 'Help & Demos', 'stepped-content' ) );
+
+					$isExpired = time() > strtotime( '2026-12-05 23:59:59' );
+					$isPremium = function_exists( 'stp_fs' ) && stp_fs()->can_use_premium_code();
+
+					if ( ! $isExpired && ! $isPremium ) {
+						$bfcmUrl = 'https://bplugins.com/products/stepped-content/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
+						$links['bfcm-deal'] = sprintf(
+							'<a href="%s" style="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+							esc_url( $bfcmUrl ),
+							'color: #dc2626; font-weight: 700;',
+							__( 'Upgrade to Pro & Save 45% This BFCM!', 'stepped-content' )
+						);
+					}
 				}
 
 				return $links;
@@ -159,7 +233,13 @@ if ( function_exists( 'stp_fs' ) ) {
 				$stpInfo = wp_json_encode(
 					[
 						'version' => STP_VERSION,
+						'isPremium' => function_exists( 'stp_fs' ) && stp_fs()->can_use_premium_code(),
+						'isBFCMDismissed' => self::isBFCMPromotionDismissed(),
+						'dismissNonce' => wp_create_nonce( 'stp_dismiss_bfcm' ),
 						'adminUrl' => admin_url(),
+						'currentUser' => [
+							'name' => wp_get_current_user()->display_name,
+						],
 						'startUrl' => admin_url( 'post-new.php?post_type=page&title=' . rawurlencode( 'Stepped Content' ) . '&content=' . rawurlencode( '<!-- wp:stp/content /-->' ) . '&nonce=' . wp_create_nonce( 'stpCreatePage' ) ),
 					]
 				);

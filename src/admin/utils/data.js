@@ -4,8 +4,36 @@ import { gutenbergTabIcon } from './icons';
 
 const slug = 'stepped-content';
 
+export const bfcmBannerInfo = {
+	pluginName: 'Stepped Content',
+	slug,
+	brandName: 'STEPPED CONTENT',
+	logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`,
+	badgeText: __('Save 45%', 'stepped-content'),
+	heading: __('Black Friday Sale: Upgrade to Stepped Content Pro', 'stepped-content'),
+	description: __('Get 45% off on Stepped Content Pro this Black Friday!<br />Adds precision filtering, layout enhancements, and deeper content control.', 'stepped-content'),
+	features: [
+		__('Top Navigation Bar Toggle', 'stepped-content'),
+		__('Sidebar Theme Options', 'stepped-content'),
+		__('Customizable Back & Next Buttons', 'stepped-content'),
+		__('Custom Done Button Text', 'stepped-content')
+	],
+	ctaText: __('Unlock PRO Features →', 'stepped-content'),
+	ctaUrl: `https://bplugins.com/products/${slug}/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026`,
+	endDate: '2026-12-05T23:59:59',
+	colors: {
+		brandBg: 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)',
+		brandBorder: '#fde68a',
+		brandColor: '#92400e',
+		badgeBg: '#fef3c7',
+		badgeColor: '#b45309',
+		buttonBg: '#f59e0b',
+		buttonColor: '#ffffff'
+	}
+};
+
 export const dashboardInfo = (info) => {
-	const { version, startUrl, adminUrl = '' } = info;
+	const { version, isPremium, isBFCMDismissed = false, dismissNonce = '', startUrl, adminUrl = '', currentUser = null } = info;
 
 	return {
 		name: `Stepped Content`,
@@ -13,7 +41,12 @@ export const dashboardInfo = (info) => {
 		description: __('A powerful Gutenberg plugin for WordPress, revolutionizes content presentation. Seamlessly organize your information into interactive steps or tabs.', 'stepped-content'),
 		slug,
 		version,
+		isPremium,
+		isBFCMDismissed,
+		dismissNonce,
+		bfcmBanner: bfcmBannerInfo,
 		adminUrl,
+		currentUser,
 		displayOurPlugins: true,
 		media: {
 			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
@@ -72,6 +105,13 @@ export const welcomeInfo = (adminUrl) => ({
 		]
 	},
 	changelogs: [
+		{
+			version: '1.0.9 - 17 Nov 2026',
+			type: 'new',
+			list: [
+				'<strong>Improvement:</strong> Fix minor issues.'
+			]
+		},
 		{
 			version: '1.0.8 - 11 Oct 2026',
 			type: 'fix',
