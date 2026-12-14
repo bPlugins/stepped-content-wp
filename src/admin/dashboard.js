@@ -12,7 +12,13 @@ document.addEventListener('DOMContentLoaded', () => {
 		return;
 	}
 
-	const info = JSON.parse(dashboardEl.dataset.info);
+	let info = {};
+	try {
+		info = JSON.parse(dashboardEl.dataset.info || '{}');
+	} catch (e) {
+		// eslint-disable-next-line no-console
+		console.warn('Stepped Content: Invalid dashboard data', e);
+	}
 
 	createRoot(dashboardEl).render(<App {...dashboardInfo(info)} />);
 

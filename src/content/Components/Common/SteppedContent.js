@@ -1,12 +1,16 @@
 import { useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 
+import { sanitizeURL } from '../../../../../bpl-tools/utils/common';
+
 import { clockIcon, menuIcon, closeIcon } from '../../../utils/icons';
-import { getButtonContent, onSpaceKey } from '../../../utils/functions';
+import { onSpaceKey } from '../../../utils/functions';
 
 const SteppedContent = ({ attributes, useStep, children }) => {
-	const { data, title, buttons = {}, isDoneBtn, doneBtnLink } = attributes;
-	const { back = { content: 'text', text: __('Back', 'stepped-content'), colors: { color: '#1a73e8', bg: '#fff' } }, next = { content: 'text', text: __('Next', 'stepped-content'), colors: { color: '#fff', bg: '#1a73e8' } }, done = { text: __('Done', 'stepped-content'), linkTab: '_self', colors: { color: '#fff', bg: '#1e8e3e' } } } = buttons;
+	const { data, title, isDoneBtn, doneBtnLink } = attributes;
+
+	// javascript:, data: and other unsafe schemes never reach the href
+	const doneHref = sanitizeURL(doneBtnLink) || '#';
 
 	const { step, onSetStep, minuteText, secondText } = useStep;
 
@@ -58,14 +62,14 @@ const SteppedContent = ({ attributes, useStep, children }) => {
 
 				<div className='sptStepsControls'>
 					<div className='controlsInner'>
-						{1 < step && <button className={`docControlBtn prevBtn ${back.content}`} title={__('Previous step', 'stepped-content')} onClick={() => onSetStep(step - 1)}>
-							{getButtonContent(back, data[step - 2]?.title)}
+						{1 < step && <button className='docControlBtn prevBtn' title={__('Previous step', 'stepped-content')} onClick={() => onSetStep(step - 1)}>
+							{__('Back', 'stepped-content')}
 						</button>}
 
-						{step === data.length && isDoneBtn && <a href={doneBtnLink} target={done.linkTab} className='docControlBtn doneBtn' title={__('Document Complete', 'stepped-content')}>{done.text}</a>}
+						{step === data.length && isDoneBtn && <a href={doneHref} className='docControlBtn doneBtn' title={__('Document Complete', 'stepped-content')}>{__('Done', 'stepped-content')}</a>}
 
-						{step < data.length && <button className={`docControlBtn nextBtn ${next.content}`} title={__('Next step', 'stepped-content')} onClick={() => onSetStep(step + 1)}>
-							{getButtonContent(next, data[step]?.title)}
+						{step < data.length && <button className='docControlBtn nextBtn' title={__('Next step', 'stepped-content')} onClick={() => onSetStep(step + 1)}>
+							{__('Next', 'stepped-content')}
 						</button>}
 					</div>
 				</div>

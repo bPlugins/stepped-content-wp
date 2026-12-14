@@ -12,7 +12,7 @@
 # Run from `development` with a clean tree.
 set -euo pipefail
 
-SHIP=(build includes languages vendor index.php readme.txt)   # keep in sync with package.json "zip"
+SHIP=(build includes languages vendor index.php uninstall.php readme.txt)   # keep in sync with package.json "zip"
 SRC_BRANCH=development
 TEST_BRANCH=testing
 MAIN_BRANCH=main

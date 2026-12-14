@@ -18,7 +18,7 @@
 		"i18n-mo": "wp i18n make-mo languages/",
 		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
 		"plugin-zip": "wp-scripts plugin-zip",
-		"zip": "zip -r stepped-content.zip build includes languages vendor index.php readme.txt",
+		"zip": "zip -r stepped-content.zip build includes languages vendor index.php uninstall.php readme.txt",
 		"bundle": "gulp clean && npm run clean:cache && npm run lint && npm run build && npm run i18n && find . -name '.DS_Store' -delete && npm run zip",
 		"fs-deploy": "gulp freemius-deploy",
 		"push:testing": "bash bin/push-testing.sh",
@@ -26,8 +26,8 @@
 		"ship": "npm run bundle && git add -A build languages && (git diff --cached --quiet || git commit -m \"Build $(grep -m1 \"Version:\" index.php | sed -E \"s/.*Version: *//\" | tr -d \"\\r \")\") && git push origin development && npm run push:testing"
 	},
 	"dependencies": {
-		"immer": "^10.1.1",
-		"react-router-dom": "^7.8.0"
+		"immer": "^11.2.14",
+		"react-router-dom": "^7.18.7"
 	},
 	"devDependencies": {
 		"@wordpress/blob": "^4.36.0",

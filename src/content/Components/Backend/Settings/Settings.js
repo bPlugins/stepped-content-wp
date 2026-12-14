@@ -4,7 +4,7 @@ import { PanelBody, TextControl, __experimentalUnitControl as UnitControl } from
 import { produce } from 'immer';
 
 import { Label, Background, ColorControl, HelpPanel, BBlocksAds, HexColorControl, Notice } from '../../../../../../bpl-tools/Components';
-import { AdvertiseCard } from '../../../../../../bpl-tools/ProControls';
+import ProCard from './ProCard';
 import { emUnit, pxUnit, vhUnit } from '../../../../../../bpl-tools/utils/options';
 
 import Buttons from './Buttons';
@@ -49,7 +49,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 				<ColorControl label={__('Remaining Time Color:', 'stepped-content')} value={remainingTimeColor} onChange={val => setAttributes({ remainingTimeColor: val })} defaultColor='#3c4043' />
 
-				<Notice status='premium' isIcon={true}>{__('Unlock show/hide navigation bar and other options with Premium version.', 'stepped-content')}</Notice>
+				<Notice status='premium' isIcon={true}>{__('Stepped Content Pro adds a show/hide option for the navigation bar.', 'stepped-content')}</Notice>
 			</PanelBody>
 
 
@@ -58,7 +58,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 				<HexColorControl label={__('Text Color:', 'stepped-content')} value={textColor} onChange={val => setAttributes({ menu: { ...menu, textColor: val } })} defaultColor='#212121' />
 
-				<Notice status='premium' isIcon={true}>{__('Unlock different layout themes for the sidebar with Premium version.', 'stepped-content')}</Notice>
+				<Notice status='premium' isIcon={true}>{__('Stepped Content Pro adds more layout themes for the sidebar.', 'stepped-content')}</Notice>
 			</PanelBody>
 
 
@@ -70,7 +70,7 @@ const Settings = ({ attributes, setAttributes }) => {
 			</PanelBody>
 
 
-			<AdvertiseCard planLink={pricingUrl} />
+			<ProCard planLink={pricingUrl} />
 		</InspectorControls>
 	</>
 };

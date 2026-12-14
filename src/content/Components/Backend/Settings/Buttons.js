@@ -5,7 +5,7 @@ import { ColorsControl, Notice } from '../../../../../../bpl-tools/Components';
 
 const Buttons = ({ attributes, setAttributes, updateObj }) => {
 	const { buttons = {}, isDoneBtn, doneBtnLink } = attributes;
-	const { back = { content: 'text', text: __('Back', 'stepped-content'), colors: { color: '#1a73e8', bg: '#fff' } }, next = { content: 'text', text: __('Next', 'stepped-content'), colors: { color: '#fff', bg: '#1a73e8' } }, done = { text: __('Done', 'stepped-content'), linkTab: '_self', colors: { color: '#fff', bg: '#1e8e3e' } } } = buttons;
+	const { back = { colors: { color: '#1a73e8', bg: '#fff' } }, next = { colors: { color: '#fff', bg: '#1a73e8' } }, done = { colors: { color: '#fff', bg: '#1e8e3e' } } } = buttons;
 
 	return <PanelBody className='bPlPanelBody' title={__('Buttons', 'stepped-content')} initialOpen={false}>
 		<ColorsControl className='mt20' value={back.colors} onChange={val => updateObj('buttons', 'back', val, 'colors')} defaults={{ color: '#1a73e8', bg: '#fff' }} />
@@ -20,7 +20,7 @@ const Buttons = ({ attributes, setAttributes, updateObj }) => {
 
 		<ColorsControl className='mt20' value={done.colors} onChange={val => updateObj('buttons', 'done', val, 'colors')} defaults={{ color: '#1a73e8', bg: '#fff' }} />
 
-		<Notice status='premium' isIcon={true}>{__('Unlock custom back, next, done button content and link target options with Premium version.', 'stepped-content')}</Notice>
+		<Notice status='premium' isIcon={true}>{__('Stepped Content Pro adds custom Back, Next and Done button content and a link target option.', 'stepped-content')}</Notice>
 	</PanelBody>
 }
 export default Buttons;

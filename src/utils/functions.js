@@ -1,7 +1,5 @@
 import { _n, __, sprintf } from '@wordpress/i18n';
 
-import { arrowIcon } from './icons';
-
 export const sumObjectsByKey = (...objs) => {
 	return objs.reduce((a, b) => {
 		for (let k in b) {
@@ -24,17 +22,6 @@ export const getRemainingText = data => {
 	const remainingText = sprintf(__('%1$s and %2$s', 'stepped-content'), minuteText, secondText);
 
 	return remainingText;
-}
-
-export const getButtonContent = (button, title = '') => {
-	switch (button.content) {
-		case 'icon':
-			return arrowIcon;
-		case 'title':
-			return title;
-		default:
-			return button.text;
-	}
 }
 
 // Links acting as buttons (role='button') must also activate on Space, like native buttons do

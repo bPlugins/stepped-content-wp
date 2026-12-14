@@ -1,13 +1,19 @@
-import { __ } from '@wordpress/i18n';
-
-import { getBackgroundCSS, getColorsCSS } from '../../../../../bpl-tools/utils/getCSS';
+import { getBackgroundCSS, getColorsCSS, isValidCSS } from '../../../../../bpl-tools/utils/getCSS';
+import { sanitizeCSSValue } from '../../../../../bpl-tools/utils/common';
 import { prefix } from '../../utils/data';
+
+// The faded (not yet reached) menu text adds an alpha channel, which only a #rrggbb(aa) colour can take
+const getFadedHex = color => {
+	const hex = sanitizeCSSValue(color);
+
+	return /^#[0-9a-f]{6}(?:[0-9a-f]{2})?$/i.test(hex) ? `${hex.slice(0, 7)}aa` : '';
+}
 
 const Style = ({ attributes, id }) => {
 	const { layout = {}, navBGColor, titleColor, remainingTimeColor, stepsBG, menu = {}, buttons = {} } = attributes;
 	const { height } = layout;
 	const { themeColor = '#1a73e8', textColor = '#212121' } = menu;
-	const { back = { content: 'text', text: __('Back', 'stepped-content'), colors: { color: '#1a73e8', bg: '#fff' } }, next = { content: 'text', text: __('Next', 'stepped-content'), colors: { color: '#fff', bg: '#1a73e8' } }, done = { text: __('Done', 'stepped-content'), linkTab: '_self', colors: { color: '#fff', bg: '#1e8e3e' } } } = buttons;
+	const { back = {}, next = {}, done = {} } = buttons;
 
 	const mainSl = `#${id}`;
 	const navSl = `${mainSl} .stpNav`;
@@ -16,6 +22,7 @@ const Style = ({ attributes, id }) => {
 	const numberCountLiSl = `${menuSl} .numberCount li`;
 	const controlsSl = `${mainSl} .stpStepsWrapper .sptStepsControls`;
 
+	// Every attribute value goes through isValidCSS()/sanitizeCSSValue(): an empty or unsafe value prints nothing
 	return <style dangerouslySetInnerHTML={{
 		__html: `
 		${mainSl}{
@@ -23,41 +30,41 @@ const Style = ({ attributes, id }) => {
 			margin-bottom: 0;
 		}
 		${mainSl} .${prefix}{
-			height: ${height};
+			${isValidCSS('height', height)}
 		}
 		${navSl}{
-			background: ${navBGColor};
+			${isValidCSS('background', navBGColor)}
 		}
 		${navSl} h2{
-			color: ${titleColor};
+			${isValidCSS('color', titleColor)}
 		}
 		${navSl} .remainingTime{
-			color: ${remainingTimeColor};
+			${isValidCSS('color', remainingTimeColor)}
 		}
 		${mainSl} .stpSection{
-			${getBackgroundCSS(stepsBG)};
+			${getBackgroundCSS(stepsBG) || ''}
 		}
 		${menuSl}{
 			width: 295px;
 		}
 		${menuLiSl} a{
-			color: ${textColor.slice(0, 7)}aa;
+			${isValidCSS('color', getFadedHex(textColor))}
 		}
 		${menuLiSl}.complete a, ${menuLiSl}.running a{
-			color: ${textColor};
+			${isValidCSS('color', textColor)}
 		}
 		${numberCountLiSl}.complete a span::before, ${numberCountLiSl}.running a span::before{
-			background-color: ${themeColor};
+			${isValidCSS('background-color', themeColor)}
 		}
 
 		${controlsSl} .prevBtn{
-			${getColorsCSS(back.colors)}
+			${getColorsCSS(back?.colors)}
 		}
 		${controlsSl} .nextBtn{
-			${getColorsCSS(next.colors)}
+			${getColorsCSS(next?.colors)}
 		}
 		${controlsSl} .doneBtn{
-			${getColorsCSS(done.colors)}
+			${getColorsCSS(done?.colors)}
 		}
 		`.replace(/\s+/g, ' ')
 	}} />;

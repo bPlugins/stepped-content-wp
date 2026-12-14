@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { withSelect } from '@wordpress/data';
 import { InnerBlocks, useBlockProps } from '@wordpress/block-editor';
 
-import { getBackgroundCSS } from '../../../../../bpl-tools/utils/getCSS';
+import { getBackgroundCSS, isValidCSS } from '../../../../../bpl-tools/utils/getCSS';
 
 import Settings from './Settings/Settings';
 import { prefix } from '../../utils/data';
@@ -52,11 +52,11 @@ const Edit = props => {
 			<style dangerouslySetInnerHTML={{
 				__html: `
 				#${id} .instructions{
-					${getBackgroundCSS(background)}
+					${getBackgroundCSS(background) || ''}
 				}
 				#${id} .instructions .instructionTitle,
 				#${id} .instructions .instructionContent{
-					color: ${contentColor};
+					${isValidCSS('color', contentColor)}
 				}
 				`.replace(/\s+/g, ' ')
 			}} />
