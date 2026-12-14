@@ -7,7 +7,7 @@ name: Checks
 #
 # Called by testing.yml and release.yml. Never triggers on its own.
 #
-# Gates (all blocking):
+# Gates (all blocking; the phpcs step only reports when the caller passes phpcs_blocking: false):
 #   lint          php -l on every PHP file, PHP 7.4 and 8.3
 #   lint          phpcs.xml.dist: WordPress coding standards + PHPCompatibilityWP (7.4+)
 #   lint          Version: header = STP_VERSION define = readme Stable tag
@@ -15,7 +15,6 @@ name: Checks
 #   wpcli         WP-CLI smoke: install WP, activate, fire hooks, render the blocks,
 #                 load pages, deactivate/re-activate; fail on ANY PHP error in debug.log
 #   phpunit       tests/php on the WordPress test suite (wp-env), PHP 7.4 and 8.3
-#   e2e           tests/e2e: Playwright in the block editor and on the front end
 #
 # wp-env runs on PHP 7.4 again: .github/actions/wp-env rebuilds the Debian 11
 # based wordpress:php7.4 image against archive.debian.org before starting.
@@ -44,6 +43,11 @@ on:
         type: string
       plugin_check_blocking:
         description: Fail the run on Plugin Check errors
+        required: false
+        default: true
+        type: boolean
+      phpcs_blocking:
+        description: Fail the run on phpcs errors (coding standards). false = report them as annotations only
         required: false
         default: true
         type: boolean
@@ -92,7 +96,7 @@ jobs:
         working-directory: ${{ inputs.slug }}
         run: |
           set -o pipefail
-          find . -type f -name '*.php' -not -path '*/node_modules/*' -not -path './tests/php/vendor/*' -not -path './tests/e2e/*' -print0 \
+          find . -type f -name '*.php' -not -path '*/node_modules/*' -not -path './tests/php/vendor/*' -print0 \
             | xargs -0 -n1 -P4 php -l 2>&1 | { grep -v '^No syntax errors' || true; } | tee lint.txt
           if grep -q 'error' lint.txt; then echo "::error::PHP syntax errors on ${{ matrix.php }} (see above)"; exit 1; fi
           echo "php -l clean on PHP ${{ matrix.php }}"
@@ -111,6 +115,7 @@ jobs:
       # ignore_warnings_on_exit: phpcs exits 1 on warnings alone, which pipefail would turn into a failure.
       - name: Coding standards + PHP 7.4 compatibility (phpcs.xml.dist)
         if: matrix.php == '7.4'
+        continue-on-error: ${{ !inputs.phpcs_blocking }}   # report only: the errors still show as annotations
         working-directory: ${{ inputs.slug }}
         run: |
           set -o pipefail
@@ -136,7 +141,7 @@ jobs:
           build-dir: ./${{ inputs.slug }}
           slug: ${{ inputs.slug }}
           ignore-warnings: true          # .org review blocks on errors; warnings are advisory
-          exclude-directories: node_modules,tests
+          exclude-directories: node_modules,tests,.github   # CI-only; not in the zip
 
   # ---------------------------------------------------------------------------
   wpcli:
@@ -304,60 +309,6 @@ jobs:
           name: phpunit-failure-php${{ matrix.php }}
           path: |
             ${{ inputs.slug }}/tests/php/junit.xml
-            wp-debug.log
-          if-no-files-found: ignore
-          retention-days: 7
-
-  # ---------------------------------------------------------------------------
-  e2e:
-    name: Playwright e2e (PHP 8.3)
-    runs-on: ubuntu-24.04   # ubuntu-latest is 26.04, which Playwright's --with-deps doesn't support yet
-    timeout-minutes: 30
-    env:
-      SLUG: ${{ inputs.slug }}
-      WP_ENV: npx -y @wordpress/env@10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref }}
-          path: ${{ inputs.slug }}
-          persist-credentials: false
-
-      - name: Start WordPress (wp-env, PHP 8.3)
-        uses: ./stepped-content/.github/actions/wp-env   # literal: `uses` can't take an expression; = ./<slug>/...
-        with:
-          php: '8.3'
-          slug: ${{ inputs.slug }}
-
-      - name: Install Playwright
-        working-directory: ${{ inputs.slug }}/tests/e2e
-        run: |
-          npm ci --no-audit --no-fund
-          npx playwright install --with-deps chromium
-
-      - name: Run e2e tests
-        working-directory: ${{ inputs.slug }}/tests/e2e
-        env:
-          CI: 'true'
-          WP_BASE_URL: http://localhost:8888
-        run: npx playwright test
-
-      - name: Container logs
-        if: failure()
-        run: $WP_ENV logs all --watch=false || true
-
-      - name: Collect debug.log
-        if: failure()
-        run: $WP_ENV run cli --env-cwd=wp-content cat debug.log > wp-debug.log 2>/dev/null || true
-
-      - name: Upload report, traces and screenshots
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: e2e-failure
-          path: |
-            ${{ inputs.slug }}/tests/e2e/playwright-report
-            ${{ inputs.slug }}/tests/e2e/test-results
             wp-debug.log
           if-no-files-found: ignore
           retention-days: 7

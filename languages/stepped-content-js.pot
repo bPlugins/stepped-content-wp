@@ -3,1905 +3,2038 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "X-Generator: babel-plugin-makepot\n"
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/BFCMBanner/index.js:179
+msgid "Dismiss BFCM offer"
+msgstr ""
+
+#: ../bpl-tools/Admin/BFCMBanner/index.js:180
+msgid "Dismiss"
+msgstr ""
+
+#: ../bpl-tools/Admin/BFCMBanner/index.js:35
+#: src/admin/utils/data.js:12
+msgid "Save 45%"
+msgstr ""
+
+#: ../bpl-tools/Admin/BFCMBanner/index.js:39
+#: src/admin/utils/data.js:21
+msgid "Unlock PRO Features →"
+msgstr ""
+
+#: ../bpl-tools/Admin/BFCMBanner/index.js:92
+msgid "Upgrade to %s Pro"
+msgstr ""
+
+#: ../bpl-tools/Admin/BFCMBanner/index.js:92
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:115
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: ../bpl-tools/Admin/Demos/index.js:101
 #. 1: Number of demos, 2: Demo category name.
 msgid "<strong>%1$d</strong> demo in %2$s"
 msgid_plural "<strong>%1$d</strong> demos in %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:110
 #. %d: Number of demos. <search /> is replaced with the search term.
 msgid "<strong>%d</strong> demo matching \"<search />\""
 msgid_plural "<strong>%d</strong> demos matching \"<search />\""
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:117
 #. %d: Number of demos.
 msgid "<strong>%d</strong> demo"
 msgid_plural "<strong>%d</strong> demos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:145
 msgid "Live Demos"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:148
 #. %s: Plugin name.
 msgid "See the %s in action"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:151
 msgid ""
 "Browse ready-made demos - click any card to open a live, interactive "
 "preview."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:160
 msgid "Search demos…"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:163
+#: ../bpl-tools/Admin/OurPlugins/index.js:237
 msgid "Clear search"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:177
 msgid "All"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:189
 msgid "No demos found"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:190
 msgid "Try a different search or category."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:210
 msgid "Preview"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:227
 #. 1: Current demo position, 2: Total number of demos.
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:235
 msgid "Open in new tab"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:238
 msgid "Close demo"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:245
 msgid "Previous demo"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:251
 msgid "Loading demo…"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:259
 #. %s: Demo title.
 msgid "%s demo"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:270
 msgid "Next demo"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Demos/index.js:92
 #. 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
 msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
 msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:110
 msgid "Compare"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:111
 msgid "Free vs Pro at a glance"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:115
 msgid "Ready to unlock everything?"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:116
 msgid ""
 "Upgrade to Pro and get every feature, future updates, and priority support "
 "— backed by a 14 days money-back guarantee."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:117
 msgid "Get Pro now →"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:129
 msgid "See exactly what unlocks when you upgrade."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:132
 #. %d: Number of Pro-only features.
 msgid "<strong>%d</strong> feature is exclusive to Pro."
 msgid_plural "<strong>%d</strong> features are exclusive to Pro."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:155
+#: ../bpl-tools/Admin/Pricing/index.js:118
 #. %d: Annual savings percentage.
 msgid "Save %d%%"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:168
 msgid "Free forever — all the essentials to get started."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:169
 msgid "Everything in Free, plus advanced features and priority support."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:183
 msgid "forever"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:192
 msgid "You Already Have It"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:209
 msgid "Get Pro →"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:218
 msgid "Feature breakdown"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:224
 msgid "Filter features…"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:228
 msgid "Clear filter"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:236
 msgid "Feature"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:239
 msgid "Free"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:239
+#: ../bpl-tools/ProControls/BControlPro/BControlPro.js:18
+#: ../bpl-tools/ProControls/PremiumPanel/PremiumBadge.js:13
+#: ../bpl-tools/ProControls/RadioControlPro/RadioControlPro.js:20
 msgid "Pro"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:248
 msgid "No features match your search."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:256
 msgid "Pro only"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:261
 msgid "Included"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:261
 msgid "Not included"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:50
+#: ../bpl-tools/Admin/Pricing/index.js:79
 msgid "Monthly"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:50
 msgid "/mo · billed monthly"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:51
+#: ../bpl-tools/Admin/Pricing/index.js:80
 msgid "Yearly"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:51
 msgid "/yr · billed yearly"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:52
+#: ../bpl-tools/Admin/Pricing/index.js:81
 msgid "Lifetime"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:52
 msgid "one-time"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/FeatureCompare/index.js:64
 msgid "Loading feature comparison…"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Header/index.js:40
 msgid "Plugin from bPlugins"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Header/index.js:48
 msgid "Toggle navigation"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Header/index.js:65
 msgid "Our Plugins"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Header/index.js:70
 msgid "Upgrade Pro"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:111
 msgid "Activated"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:112
 msgid "Activate"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:113
 msgid "Activating…"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:114
 msgid "Installing…"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:115
 msgid "Failed"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:116
 msgid "Install & Activate"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:136
 msgid "Active"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:214
 msgid "Fetching plugins from the WordPress directory…"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:220
 msgid "Made by bPlugins"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:221
 msgid "Discover more plugins from our team"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:222
 msgid ""
 "Hand-crafted WordPress plugins built with the same care and quality. "
 "Install any of them with a single click."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:233
 msgid "Search plugins…"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:240
 msgid "Sort by"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:244
 msgid "Popular"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:245
 msgid "Top Rated"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:246
 msgid "A–Z"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:267
 #. %d: Number of plugins. <search /> is replaced with the search term.
 msgid "<strong>%d</strong> plugin matching \"<search />\""
 msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:272
 #. %d: Number of plugins.
 msgid "<strong>%d</strong> plugin"
 msgid_plural "<strong>%d</strong> plugins"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:285
 msgid "No plugins match"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:286
 msgid "Try a different keyword."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/OurPlugins/index.js:59
 #. %s: Plugin rating, e.g. 4.5.
 msgid "%s out of 5"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Overview/VideoPlayer.js:21
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:59
 msgid "Video"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Overview/VideoPlayer.js:257
 msgid "Your browser does not support the video tag."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:125
+#: src/admin/Components/Layout.js:10
 msgid "Pricing"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:126
 msgid "Pick the plan that fits your project"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:127
 msgid ""
 "Same powerful features on every plan — just choose how many sites you need. "
 "Upgrade or downgrade any time."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:131
 msgid "Same on every plan"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:132
 msgid "Everything you get, on every license"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:133
 msgid ""
 "Every feature is available on every license tier. The only difference is "
 "how many sites you can activate the plugin on."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:137
 msgid "14 days money back"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:137
 msgid "Risk-free purchase"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:138
 msgid "Lifetime updates"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:138
 msgid "Plugins updates"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:138
 msgid "On every plan"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:139
 msgid "Priority support"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:139
 msgid "Get help when you need it"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:140
 msgid "Secure checkout"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:140
 msgid "Powered by Freemius"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:145
 msgid "Can I upgrade my plan later?"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:146
 msgid ""
 "Yes — you can upgrade any time from your account. We prorate the difference "
 "automatically."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:149
 msgid "Will I receive updates if I purchase a lifetime license?"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:150
 msgid ""
 "Yes, a lifetime license holds lifetime updates and never expires, ensuring "
 "you always have access to the latest features and bug fixes without "
 "recurring fees."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:152
 msgid "What happens after my license expires?"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:153
 msgid ""
 "The plugin keeps working forever. You only lose access to premium features, "
 "updates and premium support unless you renew."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:156
 msgid "Do you offer refunds?"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:157
 msgid ""
 "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back "
 "guarantee."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:197
 msgid "Unlimited Sites"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:198
 msgid "Single Site"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:200
 #. %d: Number of sites.
 msgid "%d Site"
 msgid_plural "%d Sites"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:204
 msgid "For agencies & enterprise"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:205
 msgid "For solo creators"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:205
 msgid "For freelancers"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:208
 msgid "Most Popular"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:224
 #. %s: Price per site.
 msgid "≈ $%s per site"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:227
 msgid "Use on every site you build."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:231
 #. %s: Monthly equivalent price.
 msgid "Billed yearly · $%s/mo"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:235
 msgid "One-time payment, pay once forever."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:236
 msgid "Billed monthly, cancel anytime."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:259
 msgid "No plans available right now."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:292
 msgid "Frequently asked questions"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:33
 msgid "/mo"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:34
 msgid "/yr"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Pricing/index.js:96
 msgid "Loading the latest pricing…"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Changelog/index.js:36
 msgid "Release Notes(Changelog)..."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/GettingStarted/index.js:106
 msgid "Watch Tutorial"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/GettingStarted/index.js:41
 msgid "Getting Started"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/GettingStarted/index.js:42
 msgid ""
 "Pick how you'd like to start with the plugin - the steps below adapt to "
 "your workflow."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/GettingStarted/index.js:86
 #. %s: Getting started tab label.
 msgid "Read the %s Documentation"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/GettingStarted/index.js:88
 msgid "Read the Full Documentation"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/GettingStarted/index.js:89
 msgid "Browse guides, settings reference, and examples for every feature."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/GettingStarted/index.js:93
 msgid "Read Documentation →"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Info/index.js:18
 msgid "Need any Assistance?"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Info/index.js:19
 msgid "Our Expert Support Team is always ready to help you out promptly."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Info/index.js:21
+#: ../bpl-tools/Components/HelpPanel/HelpPanel.js:25
 msgid "Contact Support"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Info/index.js:25
 msgid "Join Our Community"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Info/index.js:26
 msgid ""
 "Get tutorials, plugin updates, feature announcements, and support from "
 "other WordPress users."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Info/index.js:28
 msgid "Join Now →"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Info/index.js:31
 msgid "Request a Feature"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Info/index.js:32
 msgid ""
 "Have an idea that would make this plugin even better? Let us know — we love "
 "hearing from you."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Info/index.js:34
 msgid "Submit Request →"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Info/index.js:37
 msgid "Loving This Plugin? ⭐"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Info/index.js:38
 msgid ""
 "We're a small team pouring our heart into this plugin — your honest review "
 "keeps us going and helps others discover it. It only takes 30 seconds."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Info/index.js:40
 msgid "Leave a Review"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:100
+#: ../bpl-tools/Components/HelpPanel/HelpPanel.js:20
 msgid "Read Documentation"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:110
 msgid "View Demos"
 msgstr ""
 
-#: build/index.js:1
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:122
 msgid "Close video"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:133
 #. %s: Plugin name.
 msgid "%s walkthrough"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:39
 msgid "Plugin active"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:44
 msgid "Pro Plan"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:44
 msgid "Free Plan"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:52
 #. %s: Plugin name.
 msgid "Welcome to %s"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:60
 #. %s: Current user's first name.
 msgid "Hi <strong>%s</strong>,"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:70
 msgid "Play product walkthrough"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:74
 msgid "Watch quick start · 2 min"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/ProAds/index.js:24
 #. %s: Plugin name.
 msgid "Go %s Pro & Unlock More!"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/ProAds/index.js:35
 msgid "View Pricing Plan"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Admin/Welcome/ProAds/index.js:41
 #. %s: Plugin name.
 msgid "%s Pro features"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:115
 #. %s: Background control name, e.g. Background.
 msgid "%s Video"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:117
 msgid "Upload Video"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:119
 msgid "Inline Upload"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:119
 msgid "Insert your video link.."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:121
 msgid "Loop"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:24
+#: ../bpl-tools/Components/Background/Background.js:28
 msgid "Background"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:31
 #. %s: Background control name, e.g. Background.
 msgid "%s Color"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:36
 #. %s: Background control name, e.g. Background.
 msgid "%s Image"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:38
 msgid "Upload Image"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:42
+#: ../bpl-tools/Components/Background/Background.js:88
+#: ../bpl-tools/Components/Gradient/Gradient.js:64
 msgid "Position"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:49
 msgid "X Position"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:55
 msgid "Y Position"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:68
 msgid "Attachment"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:78
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:36
+#: ../bpl-tools/Components/Background/options.js:20
 msgid "Repeat"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:88
 msgid "Size"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/AdvBackground.js:99
 msgid "Width"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:16
+#: ../bpl-tools/Components/Background/options.js:13
 msgid "Fixed"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:17
+#: ../bpl-tools/Components/Background/options.js:12
+#: ../bpl-tools/utils/options.js:86
 msgid "Scroll"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:22
 msgid "Center Center"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:23
 msgid "Center Left"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:24
 msgid "Center Right"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:25
 msgid "Top Center"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:26
+#: ../bpl-tools/utils/options.js:34
 msgid "Top Left"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:27
+#: ../bpl-tools/utils/options.js:32
 msgid "Top Right"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:28
 msgid "Bottom Center"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:29
+#: ../bpl-tools/utils/options.js:41
 msgid "Bottom Left"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:30
 msgid "Bottom Right"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:37
 msgid "Repeat-X"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:38
 msgid "Repeat-Y"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:39
 msgid "No-Repeat"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:43
+#: ../bpl-tools/Components/Background/options.js:26
+#: ../bpl-tools/Components/Typography/options.js:17
+#: ../bpl-tools/utils/options.js:82
 msgid "Default"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:44
+#: ../bpl-tools/Components/Background/options.js:28
+#: ../bpl-tools/utils/options.js:83
 msgid "Auto"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:45
+#: ../bpl-tools/Components/Background/options.js:27
 msgid "Cover"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:46
+#: ../bpl-tools/Components/Background/options.js:29
 msgid "Contain"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:47
 msgid "Custom"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:56
+#: ../bpl-tools/Components/Gradient/Gradient.js:61
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:27
+#: ../bpl-tools/Components/SolidBackground/SolidBackground.js:23
 msgid "Color"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:57
+#: ../bpl-tools/Components/Background/options.js:5
+#: ../bpl-tools/Components/SolidBackground/SolidBackground.js:53
+#: ../bpl-tools/utils/options.js:78
 msgid "Gradient"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/AdvBackground/utils/options.js:58
+#: ../bpl-tools/Components/Background/Background.js:84
+#: ../bpl-tools/Components/Background/options.js:6
 msgid "Image"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/BButtonGroup/BButtonGroup.js:102
 #. %d: Button number.
 msgid "Button %d"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/BButtonGroup/BButtonGroup.js:29
 msgid "Button Group"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Background/Background.js:100
 msgid "Repeat:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Background/Background.js:106
 msgid "Size:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Background/Background.js:111
 msgid "Overlay Color:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Background/Background.js:113
 msgid "Clear"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Background/Background.js:61
+#: ../bpl-tools/Components/SolidBackground/SolidBackground.js:53
 msgid "Type:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Background/Background.js:77
+#: ../bpl-tools/Components/ColorControl/ColorControl.js:71
+#: ../bpl-tools/Components/ColorsControl/ColorsControl.js:61
+#: ../bpl-tools/Components/SeparatorControl/SeparatorControl.js:51
+#: ../bpl-tools/Components/ShadowControl/ShadowControl.js:94
+#: ../bpl-tools/Components/SolidBackground/SolidBackground.js:58
 msgid "Color:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Background/Background.js:94
 msgid "Attachment:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Background/options.js:11
 msgid "Initial"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Background/options.js:14
 msgid "Local"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Background/options.js:19
 msgid "No Repeat"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Background/options.js:21
 msgid "Repeat X"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Background/options.js:22
 msgid "Repeat Y"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Background/options.js:4
+#: ../bpl-tools/Components/SolidBackground/SolidBackground.js:53
+#: ../bpl-tools/utils/options.js:77
 msgid "Solid"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/BlockContentEditor/BlockContentEditor.js:140
+msgid "Edit Content"
+msgstr ""
+
+#: ../bpl-tools/Components/ColorControl/ColorControl.js:82
 msgid "Reset"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ColorsControl/ColorsControl.js:25
 msgid "Colors:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ColorsControl/ColorsControl.js:64
+#: src/content/Components/Backend/Settings/Settings.js:69
+#: src/step/Components/Backend/Settings/Settings.js:34
 msgid "Background:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ColorsControl/ColorsControl.js:68
+#: src/content/Components/Backend/Settings/Settings.js:43
 msgid "Background Color:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Gradient/Gradient.js:50
 msgid "Gradient Type"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Gradient/Gradient.js:51
 msgid "Linear"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Gradient/Gradient.js:52
 msgid "Radial"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Gradient/Gradient.js:55
 msgid "Radial Type"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Gradient/Gradient.js:56
 msgid "Ellipse"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Gradient/Gradient.js:57
 msgid "Circle"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Gradient/Gradient.js:73
 msgid "Add Color"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Gradient/Gradient.js:79
 msgid "Center X Position"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Gradient/Gradient.js:87
 msgid "Center Y Position"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Gradient/Gradient.js:94
 msgid "Angle"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/HelpPanel/HelpPanel.js:15
 msgid "Help"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/HelpPanel/HelpPanel.js:30
 msgid "Rate Plugin"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/HelpPanel/HelpPanel.js:35
 msgid "Other Plugins"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/IconControl/IconControl.js:29
 msgid "Select Icon:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/IconControl/IconControl.js:53
 msgid "Search & Select Icon"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/IconControl/IconControl.js:69
 msgid "Icon Size:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/IconControl/IconControl.js:75
 msgid "Color Type:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/IconControl/IconControl.js:79
 msgid "Icon Color:"
 msgstr ""
 
-#: build/index.js:1
-msgid "Icon Library"
-msgstr ""
-
-#: build/index.js:1
-msgid "Filter by name..."
-msgstr ""
-
-#: build/index.js:1
-msgid "Insert"
-msgstr ""
-
-#: build/index.js:1
+#: ../bpl-tools/Components/IconLibrary/IconLibrary.js:117
 msgid "All Icons"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/IconLibrary/IconLibrary.js:195
+msgid "Icon Library"
+msgstr ""
+
+#: ../bpl-tools/Components/IconLibrary/IconLibrary.js:214
+msgid "Filter by name..."
+msgstr ""
+
+#: ../bpl-tools/Components/IconLibrary/IconLibrary.js:220
+msgid "Could not load the icons. Please close and reopen the library to try again."
+msgstr ""
+
+#: ../bpl-tools/Components/IconLibrary/IconLibrary.js:222
+msgid "Loading icons..."
+msgstr ""
+
+#: ../bpl-tools/Components/IconLibrary/IconLibrary.js:250
+msgid "Insert"
+msgstr ""
+
+#: ../bpl-tools/Components/ItemsPanel/ItemsPanel.js:107
+#: ../bpl-tools/Components/ItemsPanel/Sortable.js:163
+#: ../bpl-tools/Components/ShadowControl/ShadowControl.js:101
 msgid "Duplicate"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ItemsPanel/ItemsPanel.js:112
+#: ../bpl-tools/Components/ItemsPanel/Sortable.js:165
+#: ../bpl-tools/Components/ShadowControl/ShadowControl.js:99
 msgid "Remove"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ItemsPanel/ItemsPanel.js:31
 msgid "Item"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ItemsPanel/ItemsPanel.js:86
 #. 1: Item label, e.g. Card. 2: Item number.
 msgid "%1$s %2$d:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ItemsPanel/ItemsPanel.js:98
 #. %s: Item label, e.g. Slide.
 msgid "Add New %s"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Loading/Loading.js:16
 msgid "Loading..."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:112
 msgid "Choose"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:200
 msgid "Paste or type a image URL"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:204
 #. %s: Media type name, e.g. image.
 msgid "Upload %s"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:205
 #. 1: Media type name, e.g. image.
 msgid "Upload a %1$s or paste/write %1$s url to get started."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:211
 msgid "Upload"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:216
 msgid "Or"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:219
 msgid "URL"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:228
 msgid "Apply"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:243
 msgid "Edit Image:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:64
 msgid "Enter URL"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:19
+#: ../bpl-tools/Components/Typography/options.js:4
+#: ../bpl-tools/utils/options.js:4
 msgid "Normal"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:20
 msgid "Multiply"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:21
 msgid "Screen"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:23
 msgid "Darken"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:24
 msgid "Lighten"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:25
 msgid "Color Dodge"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:28
 msgid "Luminosity"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:48
 msgid "Enable"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:51
 msgid "Overlay"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:53
 msgid "Overlay Position"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:55
 msgid "Opacity"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:57
 msgid "Blend Mode"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:59
 msgid "CSS Filter"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:60
+#: ../bpl-tools/Components/Typography/options.js:21
+#: ../bpl-tools/utils/options.js:90
 msgid "None"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:61
 msgid "Filter"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:62
 msgid "Backdrop Filter"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:66
 msgid "Blur"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:68
 msgid "Brightness"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:70
 msgid "Contrast"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:72
 msgid "Saturation"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:74
 msgid "Hue"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/OverlayControl/OverlayControl.js:76
 msgid "Z Index"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/SelectTokenField/SelectTokenField.js:98
 msgid "Select an option"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/SeparatorControl/SeparatorControl.js:18
 msgid "Separator"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/SeparatorControl/SeparatorControl.js:36
 msgid "Width:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/SeparatorControl/SeparatorControl.js:41
+#: src/content/Components/Backend/Settings/Settings.js:38
 msgid "Height:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/SeparatorControl/SeparatorControl.js:46
 msgid "Style:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ShadowControl/ShadowControl.js:107
 msgid "Add New Shadow"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ShadowControl/ShadowControl.js:22
 msgid "Shadow"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ShadowControl/ShadowControl.js:68
 msgid "Shadow:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ShadowControl/ShadowControl.js:74
 msgid "Horizontal Offset:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ShadowControl/ShadowControl.js:79
 msgid "Vertical Offset:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ShadowControl/ShadowControl.js:84
 msgid "Blur:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ShadowControl/ShadowControl.js:87
 msgid "Blur cannot be negative value!"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ShadowControl/ShadowControl.js:90
 msgid "Spreed:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/ShadowControl/ShadowControl.js:96
 msgid "Shadow Inset?"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/SortableControl/SortableControl.js:54
 msgid "Sort:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/SortableControl/SortableControl.js:97
 msgid "Drag and drop to sort"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/Typography.js:107
 msgid "Font Style:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/Typography.js:114
 msgid "Text Transform:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/Typography.js:120
 msgid "Text Decoration:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/Typography.js:127
 msgid "Line Height:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/Typography.js:133
 msgid "Letter Spacing:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/Typography.js:23
 msgid "Typography:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/Typography.js:68
 msgid "Font Family:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/Typography.js:73
 msgid "Search Font"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/Typography.js:89
 msgid "Load Google Font"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/Typography.js:91
 msgid "Weight:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/Typography.js:98
 msgid "Font Size:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/options.js:11
 msgid "Capitalize"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/options.js:12
 msgid "Uppercase"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/options.js:13
 msgid "Lowercase"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/options.js:18
 msgid "Underline"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/options.js:19
 msgid "Overline"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/options.js:20
 msgid "Line Through"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/options.js:5
 msgid "Italic"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Typography/options.js:6
 msgid "Oblique"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/Components/Utility/BBlocksAds.js:10
 msgid "Need more block like this? Checkout the bundle ➡ <a>bBlocks</a>"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/AboutProModal/AboutProModal.js:16
 msgid "Upgrade to PRO"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/AboutProModal/AboutProModal.js:17
 msgid "Explore new features in Pro"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/AboutProModal/AboutProModal.js:23
 msgid "To unlock those features! Upgrade to Pro"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/AboutProModal/AboutProModal.js:26
+#: ../bpl-tools/ProControls/ProAds/index.js:51
+#: ../bpl-tools/ProControls/ProModal/index.js:70
 msgid "Upgrade Now"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/AdvertiseCard/index.js:19
 msgid "Stuck!! Get Support"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/AdvertiseCard/index.js:20
 msgid "If you are facing any issues, please contact us."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/AdvertiseCard/index.js:23
 msgid "Get Support"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/AdvertiseCard/index.js:26
 msgid "Recommended"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/AdvertiseCard/index.js:28
 msgid "Go for Pro Plan"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/AdvertiseCard/index.js:29
+#: ../bpl-tools/ProControls/ProAds/index.js:24
 msgid "Remove barriers and unlock premium features."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/AdvertiseCard/index.js:32
+#: ../bpl-tools/ProControls/ProAds/index.js:25
 msgid "Get Pro Access"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/FrontShortCode/FrontShortCode.js:24
 msgid "Copied Successfully!"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/FrontShortCode/FrontShortCode.js:31
 msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/FrontShortCode/FrontShortCode.js:36
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/PremiumPanel/index.js:18
 msgid "Get Pro"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProAds/index.js:22
 msgid "Premium Deal"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProAds/index.js:23
 msgid "Go Professional"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProAds/index.js:34
 msgid "Power Up The Site"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProAds/index.js:35
 msgid "Get access to premium features and enhance your website."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProAds/index.js:36
 msgid "Unlock Now"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProAds/index.js:41
 msgid "RECOMMENDED"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProAds/index.js:42
 msgid "Premium Plan"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProAds/index.js:43
 msgid "Use every premium features."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProAds/index.js:44
 msgid "Go Premium"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProAds/index.js:49
 msgid "PRO SUBSCRIPTION"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProModal/index.js:22
 msgid "Unlock More with Plugin Pro!"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProModal/index.js:23
 msgid ""
 "The free features of Plugin do a lot-still, without PRO, you're holding "
 "yourself back from getting more."
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProModal/index.js:25
 msgid "Gain full access to all pro campaigns"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProModal/index.js:26
 msgid "Create unlimited discount offers"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProModal/index.js:27
 msgid "No campaign feature restrictions"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProModal/index.js:28
 msgid "Fast support guaranteed"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProModal/index.js:29
 msgid "Access New Pro features at launch"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProModal/index.js:30
 msgid "Fluid experience ensured"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProModal/index.js:58
 msgid "With PRO, You’ll Get:"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/ProModal/index.js:76
 msgid "Close modal"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/ProControls/SelectControlPro/SelectControlPro.js:19
 #. %s: Option label.
 msgid "%s - Pro"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:10
 msgid "Dashed"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:100
 msgid "Flip Right"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:101
 msgid "Flip Up"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:102
 msgid "Flip Down"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:103
 msgid "Zoom In"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:104
 msgid "Zoom In Up"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:105
 msgid "Zoom In Down"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:106
 msgid "Zoom In Left"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:107
 msgid "Zoom In Right"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:108
 msgid "Zoom Out"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:109
 msgid "Zoom Out Up"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:11
 msgid "Dotted"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:110
 msgid "Zoom Out Down"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:111
 msgid "Zoom Out Right"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:112
 msgid "Zoom Out Left"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:12
 msgid "Double"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:13
 msgid "Groove"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:14
 msgid "Inset"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:15
 msgid "Outset"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:16
 msgid "Ridge"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:27
 msgid "All Sides"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:28
 msgid "Top"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:29
 msgid "Right"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:30
 msgid "Bottom"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:31
 msgid "Left"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:33
 msgid "Top Bottom"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:35
 msgid "Top Right Bottom"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:36
 msgid "Top Right Left"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:37
 msgid "Top Bottom Left"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:38
 msgid "Right Bottom"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:39
 msgid "Right Left"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:40
 msgid "Right Bottom Left"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:46
 msgid "Rose Pink"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:5
 msgid "Hover"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:51
 msgid "Sky Blue"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:56
 msgid "Sunset Orange"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:61
 msgid "Emerald Green"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:66
 msgid "Lavender Red"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:71
 msgid "Violet Purple"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:84
 msgid "Hidden"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:85
 msgid "Visible"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:91
 msgid "Fade Up"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:92
 msgid "Fade Down"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:93
 msgid "Fade Left"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:94
 msgid "Fade Right"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:95
 msgid "Fade Up Left"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:96
 msgid "Fade Up Right"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:97
 msgid "Fade Down Left"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:98
 msgid "Fade Down Right"
 msgstr ""
 
-#: build/index.js:1
+#: ../bpl-tools/utils/options.js:99
 msgid "Flip Left"
 msgstr ""
 
-#: build/index.js:1
+#: src/admin/Components/Layout.js:11
 msgid "Feature Comparison"
 msgstr ""
 
-#: build/index.js:1
+#: src/admin/Components/Layout.js:8
 msgid "Welcome"
 msgstr ""
 
-#: build/index.js:1
+#: src/admin/Components/Layout.js:9
 msgid "Demos"
 msgstr ""
 
-#: build/index.js:1
-msgid "Organize Content into Step-by-Step Format"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"A powerful Gutenberg plugin for WordPress, revolutionizes content "
-"presentation. Seamlessly organize your information into interactive steps "
-"or tabs."
-msgstr ""
-
-#: build/index.js:1
-msgid "View More Changelogs"
-msgstr ""
-
-#: build/index.js:1
-msgid "Show or hide top navigation bar"
-msgstr ""
-
-#: build/index.js:1
-msgid "Customize the appearance of the sidebar"
-msgstr ""
-
-#: build/index.js:1
-msgid "Configure dynamic back button content options"
-msgstr ""
-
-#: build/index.js:1
-msgid "Advanced theme and text color settings"
-msgstr ""
-
-#: build/index.js:1
-msgid "Custom backgrounds for every content step"
-msgstr ""
-
-#: build/index.js:1
-msgid "See All Demos"
-msgstr ""
-
-#: build/index.js:1
-msgid "Default View"
-msgstr ""
-
-#: build/index.js:1
-msgid "Customization"
-msgstr ""
-
-#: build/index.js:1
-msgid "Without Navbar"
-msgstr ""
-
-#: build/index.js:1
-msgid "List Range Sidebar"
-msgstr ""
-
-#: build/index.js:1
-msgid "Icon in Back and Next button"
-msgstr ""
-
-#: build/index.js:1
-msgid "Buy Now ➜"
-msgstr ""
-
-#: build/index.js:1
-msgid "Best Value"
-msgstr ""
-
-#: build/index.js:1
-msgid "Start Now"
-msgstr ""
-
-#: build/index.js:1
-msgid "Steps"
-msgstr ""
-
-#: build/index.js:1
-msgid "Tabs"
-msgstr ""
-
-#: build/index.js:1
-msgid "Navigation"
-msgstr ""
-
-#: build/index.js:1
-msgid "Features"
-msgstr ""
-
-#: build/index.js:1
-msgid "Gutenberg"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add the Stepped Content Block"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Open the block editor on any page or post. Click the <strong>+</strong> "
-"icon in the top-left corner or type <strong>/Stepped Content</strong> to "
-"find and insert the Stepped Content block."
-msgstr ""
-
-#: build/index.js:1
-msgid "Open Editor"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add Steps & Content"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Click the <strong>Add New Step</strong> button inside the block to add "
-"steps. Customize each step's background (image or color), title, and "
-"content settings."
-msgstr ""
-
-#: build/index.js:1
+#: src/admin/utils/data.js:100
 msgid "Configure Steps & Publish"
 msgstr ""
 
-#: build/index.js:1
+#: src/admin/utils/data.js:101
 msgid ""
 "Select the parent block to configure layout settings in the sidebar: adjust "
 "step styles, transitions, navigation/pagination, and layout structure. "
 "Publish when ready."
 msgstr ""
 
-#: build/index.js:1
+#: src/admin/utils/data.js:13
+msgid "Black Friday Sale: Upgrade to Stepped Content Pro"
+msgstr ""
+
+#: src/admin/utils/data.js:14
+msgid ""
+"Get 45% off on Stepped Content Pro this Black Friday!<br />Adds precision "
+"filtering, layout enhancements, and deeper content control."
+msgstr ""
+
+#: src/admin/utils/data.js:16
+msgid "Top Navigation Bar Toggle"
+msgstr ""
+
+#: src/admin/utils/data.js:17
+msgid "Sidebar Theme Options"
+msgstr ""
+
+#: src/admin/utils/data.js:170
+msgid "View More Changelogs"
+msgstr ""
+
+#: src/admin/utils/data.js:172
+msgid "Show or hide top navigation bar"
+msgstr ""
+
+#: src/admin/utils/data.js:173
+msgid "Customize the appearance of the sidebar"
+msgstr ""
+
+#: src/admin/utils/data.js:174
+msgid "Configure dynamic back button content options"
+msgstr ""
+
+#: src/admin/utils/data.js:175
+msgid "Advanced theme and text color settings"
+msgstr ""
+
+#: src/admin/utils/data.js:176
+msgid "Custom backgrounds for every content step"
+msgstr ""
+
+#: src/admin/utils/data.js:18
+msgid "Customizable Back & Next Buttons"
+msgstr ""
+
+#: src/admin/utils/data.js:181
+msgid "See All Demos"
+msgstr ""
+
+#: src/admin/utils/data.js:186
+msgid "Default View"
+msgstr ""
+
+#: src/admin/utils/data.js:19
+msgid "Custom Done Button Text"
+msgstr ""
+
+#: src/admin/utils/data.js:192
+msgid "Customization"
+msgstr ""
+
+#: src/admin/utils/data.js:198
+msgid "Without Navbar"
+msgstr ""
+
+#: src/admin/utils/data.js:204
+msgid "List Range Sidebar"
+msgstr ""
+
+#: src/admin/utils/data.js:210
+msgid "Icon in Back and Next button"
+msgstr ""
+
+#: src/admin/utils/data.js:227
+msgid "Buy Now ➜"
+msgstr ""
+
+#: src/admin/utils/data.js:231
+msgid "Best Value"
+msgstr ""
+
+#: src/admin/utils/data.js:40
+msgid "Organize Content into Step-by-Step Format"
+msgstr ""
+
+#: src/admin/utils/data.js:41
+msgid ""
+"A powerful Gutenberg plugin for WordPress, revolutionizes content "
+"presentation. Seamlessly organize your information into interactive steps "
+"or tabs."
+msgstr ""
+
+#: src/admin/utils/data.js:71
+msgid "Start Now"
+msgstr ""
+
+#: src/admin/utils/data.js:78
+#: src/content/Components/Backend/Settings/Settings.js:68
+#: src/content/Components/Common/SteppedContent.js:41
+msgid "Steps"
+msgstr ""
+
+#: src/admin/utils/data.js:78
+msgid "Tabs"
+msgstr ""
+
+#: src/admin/utils/data.js:78
+msgid "Navigation"
+msgstr ""
+
+#: src/admin/utils/data.js:79
+msgid "Features"
+msgstr ""
+
+#: src/admin/utils/data.js:84
+msgid "Gutenberg"
+msgstr ""
+
+#: src/admin/utils/data.js:89
+msgid "Add the Stepped Content Block"
+msgstr ""
+
+#: src/admin/utils/data.js:90
+msgid ""
+"Open the block editor on any page or post. Click the <strong>+</strong> "
+"icon in the top-left corner or type <strong>/Stepped Content</strong> to "
+"find and insert the Stepped Content block."
+msgstr ""
+
+#: src/admin/utils/data.js:91
+msgid "Open Editor"
+msgstr ""
+
+#: src/admin/utils/data.js:95
+msgid "Add Steps & Content"
+msgstr ""
+
+#: src/admin/utils/data.js:96
+msgid ""
+"Click the <strong>Add New Step</strong> button inside the block to add "
+"steps. Customize each step's background (image or color), title, and "
+"content settings."
+msgstr ""
+
+#: src/content/Components/Backend/Edit.js:16
 msgid "Digital Marketing"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Edit.js:17
 msgid "Wonders of Astrophysics"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Edit.js:18
 msgid "Artificial Intelligence"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Edit.js:19
 msgid "Sustainable Architecture"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Buttons.js:10
 msgid "Buttons"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Buttons.js:17
 msgid "Show Done Button"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Buttons.js:19
 msgid "Done Button Link:"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Buttons.js:23
 msgid ""
 "Unlock custom back, next, done button content and link target options with "
 "Premium version."
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Buttons.js:8
+#: src/content/Components/Common/SteppedContent.js:9
+#: src/content/Components/Common/Style.js:10
 msgid "Back"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Buttons.js:8
+#: src/content/Components/Common/SteppedContent.js:9
+#: src/content/Components/Common/Style.js:10
 msgid "Next"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Buttons.js:8
+#: src/content/Components/Common/SteppedContent.js:9
+#: src/content/Components/Common/Style.js:10
 msgid "Done"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Settings.js:37
 msgid "Layout"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Settings.js:42
 msgid "Navbar"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Settings.js:45
+#: src/step/Components/Backend/Settings/Settings.js:44
 msgid "Title:"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Settings.js:48
 msgid "Title Color:"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Settings.js:50
 msgid "Remaining Time Color:"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Settings.js:52
 msgid "Unlock show/hide navigation bar and other options with Premium version."
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Settings.js:56
 msgid "Menu/Sidebar"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Settings.js:57
 msgid "Theme Color:"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Settings.js:59
 msgid "Text Color:"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Backend/Settings/Settings.js:61
 msgid "Unlock different layout themes for the sidebar with Premium version."
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Common/SteppedContent.js:17
+#: src/utils/functions.js:24
 #. 1: Remaining minutes (e.g. "2 minutes"), 2: Remaining seconds (e.g. "30 seconds").
 msgid "%1$s and %2$s"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Common/SteppedContent.js:24
 msgid "Close Menu"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Common/SteppedContent.js:27
 msgid "Open Menu"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Common/SteppedContent.js:50
 msgid "Please add a step!"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Common/SteppedContent.js:61
 msgid "Previous step"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Common/SteppedContent.js:65
 msgid "Document Complete"
 msgstr ""
 
-#: build/index.js:1
+#: src/content/Components/Common/SteppedContent.js:67
 msgid "Next step"
 msgstr ""
 
-#: build/index.js:1
+#: src/step/Components/Backend/Edit.js:13
 msgid "The Renaissance of Artificial Intelligence."
 msgstr ""
 
-#: build/index.js:1
+#: src/step/Components/Backend/Edit.js:20
 msgid ""
 "The resurgence of artificial intelligence (AI) has revolutionized "
 "industries worldwide, marking an era of unprecedented innovation. AI, "
@@ -1915,57 +2048,59 @@ msgid ""
 "processing, and personalized digital assistants."
 msgstr ""
 
-#: build/index.js:1
+#: src/step/Components/Backend/Settings/Settings.js:11
 msgid "Step Settings"
 msgstr ""
 
-#: build/index.js:1
+#: src/step/Components/Backend/Settings/Settings.js:12
 msgid "Duration:"
 msgstr ""
 
-#: build/index.js:1
+#: src/step/Components/Backend/Settings/Settings.js:16
 msgid "H:"
 msgstr ""
 
-#: build/index.js:1
+#: src/step/Components/Backend/Settings/Settings.js:21
 msgid "M:"
 msgstr ""
 
-#: build/index.js:1
+#: src/step/Components/Backend/Settings/Settings.js:26
 msgid "S:"
 msgstr ""
 
-#: build/index.js:1
+#: src/step/Components/Backend/Settings/Settings.js:33
 msgid "Step Style"
 msgstr ""
 
-#: build/index.js:1
+#: src/step/Components/Backend/Settings/Settings.js:36
 msgid "Content Color:"
 msgstr ""
 
-#: build/index.js:1
+#: src/step/Components/Backend/Settings/Settings.js:40
 msgid "Title Settings"
 msgstr ""
 
-#: build/index.js:1
+#: src/step/Components/Backend/Settings/Settings.js:41
 msgid "Show title"
 msgstr ""
 
-#: build/index.js:1
+#: src/utils/functions.js:20
+#: src/utils/useStep.js:15
 #. %d: Number of remaining minutes.
 msgid "%d minute"
 msgid_plural "%d minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:1
+#: src/utils/functions.js:22
+#: src/utils/useStep.js:17
 #. %d: Number of remaining seconds.
 msgid "%d second"
 msgid_plural "%d seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/index.js:1
+#: src/utils/useStep.js:17
 #. %d: Number of remaining seconds.
 msgid "Complete"
 msgstr ""

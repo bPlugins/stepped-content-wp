@@ -4,7 +4,7 @@
   "name": "stp/step",
   "title": "Step",
   "description": "Single step for step content.",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "parent": [
     "stp/content"
   ],
