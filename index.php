@@ -94,7 +94,7 @@ if ( function_exists( 'stp_fs' ) ) {
 			/**
 			 * Checks whether the current user has dismissed the BFCM promotion in stp_options.
 			 *
-			 * @param int $user_id
+			 * @param int $user_id User ID; defaults to the current user.
 			 * @return bool
 			 */
 			public static function isBFCMPromotionDismissed( $user_id = 0 ) {
@@ -114,7 +114,7 @@ if ( function_exists( 'stp_fs' ) ) {
 			/**
 			 * Records the user dismissal inside the stp_options array in wp_options.
 			 *
-			 * @param int $user_id
+			 * @param int $user_id User ID; defaults to the current user.
 			 * @return bool
 			 */
 			public static function dismissBFCMPromotion( $user_id = 0 ) {
