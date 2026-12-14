@@ -3,11 +3,11 @@ Contributors: bplugins, abuhayat, charlescormier
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, stepped, documentation, stepped content, Gutenberg block
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 1.0.9
+Tested up to: 7.2
+Stable tag: 1.1.0
 Requires PHP: 7.4
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 A powerful Gutenberg plugin for WordPress, revolutionizes content presentation. Seamlessly organize your information into interactive steps or tabs.
 
@@ -44,8 +44,8 @@ Everything you need to build a clean and modern content display:
 - **Set custom colors for the Back, Next, and Done buttons.**
 
 
-### Pro Version – Unlock Premium Power
-[**Stepped Content Pro**](https://bplugins.com/products/stepped-content/pricing/) adds precision filtering, layout enhancements, and deeper content control for advanced users and high-performing websites.
+### Pro Version
+[**Stepped Content Pro**](https://bplugins.com/products/stepped-content/pricing/) adds more control over the navigation bar, the sidebar and the Back, Next and Done buttons.
 
 **What’s Included in Pro:**
 
@@ -135,7 +135,7 @@ No. All customization options are available directly in the Gutenberg editor wit
 
 = Can I customize the design? =
 
-Yes. You can customize colors, backgrounds, titles, buttons, themes, and step layouts with ease.
+Yes. You can customize colors, backgrounds, titles and button colors. Stepped Content Pro adds sidebar themes and custom button content.
 
 = Does it work with any WordPress theme? =
 
@@ -143,7 +143,7 @@ Yes. Stepped Content is compatible with all modern, well-coded WordPress themes.
 
 = Is there a free version? =
 
-Yes. Many core features are available for free, with additional advanced options unlocked in Pro.
+Yes. Many core features are available for free, and Stepped Content Pro adds more options.
 
 = Can I hide step titles? =
 
@@ -155,7 +155,7 @@ No. The plugin is lightweight and optimized for performance, ensuring fast loadi
 
 = Can I control the Done button behavior? =
 
-Yes. You can choose whether the Done button opens a link in a new tab or the current tab.
+Yes. The free plugin lets you show or hide the Done button and set its link. Stepped Content Pro also lets you choose whether the link opens in a new tab.
 
 = Is the reading duration accurate? =
 
@@ -177,6 +177,27 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.1.0 - 14 Dec 2026 =
+* **New:** Settings page with a "Delete data on uninstall" option, off by default.
+* **Fix:** Colour, height and background values of the blocks are checked before they reach the page.
+* **Fix:** The Done button link accepts only safe link types.
+* **Fix:** The free plugin no longer applies Pro-only button settings saved with Stepped Content Pro.
+* **Fix:** Free and Pro never deactivate each other: the free plugin pauses while Pro is active.
+* **Fix:** The block no longer changes the Dashicons font on the whole page.
+* **Fix:** Dashboard scripts load only on the plugin's own page.
+* **Fix:** The editor no longer loads the styles of Pro-only controls.
+* **Update:** The dashboard contacts no outside server: Pricing and Feature Comparison use bundled data and images.
+* **Update:** All settings are kept in one option; the old option moves in automatically.
+* **Update:** Clearer wording about Pro features in the editor, the dashboard and the readme.
+* **Update:** Removed the Black Friday sale page and banner.
+* **Update:** The readme lists the external services and where to find the source code.
+* **Update:** The plugin header licence matches the readme.
+* **Update:** Tested up to WordPress 7.2.
+
+= 1.0.10 - 02 Dec 2026 =
+* **Improvement:** Admin dashboard and plugin page links updated.
+* **Improvement:** Fix minor issues.
 
 = 1.0.9 - 17 Nov 2026 =
 * **Improvement:** Fix minor issues.
@@ -215,29 +236,70 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Source Code ==
 
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
-[**Stepped Content on GitHub**](https://github.com/bPlugins/stepped-content-wp)
+The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `webpack.config.js` and `babel.config.js`) are public on GitHub:
+
+* **Plugin source code:** [https://github.com/bPlugins/stepped-content-wp](https://github.com/bPlugins/stepped-content-wp)
+* **Source of each release:** every release from 1.1.0 on has a [tag](https://github.com/bPlugins/stepped-content-wp/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.0.0](https://github.com/bPlugins/bpl-tools/tree/v3.0.0)
+* **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.2](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.2). Its `src` folder holds the source of `vendor/freemius-lite/build`.
+
+To build it yourself, with Node.js 20.19 or later:
+
+1. Download or clone both repositories above, at the tag of this version for the plugin and the named version for `bpl-tools`, and put the `stepped-content` and `bpl-tools` folders side by side in the same parent folder.
+2. In `bpl-tools`, run `npm install --legacy-peer-deps`.
+3. In `stepped-content`, run `npm install`, then `npm run build`.
+4. The compiled files are written to `build`.
+
+You can also report bugs and contribute on GitHub.
+
+
+== External services ==
+
+This plugin can connect to the services below. Each one is contacted only after the action described for it, and none of them is contacted when the plugin is simply installed and active. The Stepped Content block itself loads nothing from other sites.
+
+= Usage tracking (Freemius Lite: wp.freemius.com and api.bplugins.com) =
+Optional and off by default. After activation an administrator sees an opt-in screen; nothing about your site is sent if they click **Skip**. They can opt out later from the plugin's row on the Plugins screen.
+
+* **When:** Only after an administrator clicks **Allow & Continue** on the opt-in screen. Their browser then sends the opt-in to wp.freemius.com. From then on your web server contacts api.bplugins.com (which passes it on to Freemius, the service bPlugins sells the Pro plugin through): once right after the opt-in, to load the Freemius account that was just created; each time the plugin is activated or deactivated; and when an administrator changes the tracking permissions or opts out from the plugin's row on the Plugins screen.
+* **Data sent:** With the opt-in: the administrator's first and last name and email address, the site's name, site address and admin address, the WordPress, PHP, plugin and SDK versions, an anonymous ID for the site, and whether they allowed marketing emails. Right after the opt-in: the Freemius user ID and its access keys; the account details that come back are stored in the site's database. With each activation: the site address, name and language, the WordPress, PHP, plugin and SDK versions, and the anonymous ID. With each deactivation: the anonymous ID, the site address and the SDK version. With a permissions change or opt-out: the new choices, the site address and the SDK version. Each activation, deactivation, permissions change and opt-out also carries the site's Freemius install ID and its access keys, which identify the site to the service.
+* **Opt-in screen:** it uses only images bundled with the plugin, so opening it contacts no other site.
+* **Terms of service:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/
+* **Privacy policy:** https://bplugins.com/privacy-policy/ and https://freemius.com/privacy/
+
+= Freemius checkout (checkout.freemius.com) =
+Processes the purchase when you buy the Pro plugin. The buy buttons on the **Pricing** and **Feature Comparison** pages of the plugin's dashboard (Tools > Stepped Content, administrators only) open the checkout in a new browser tab. The plugin loads no Freemius script for this.
+
+* **When:** Only when an administrator clicks a buy button.
+* **Data sent:** The plan and number of sites chosen, and what is typed into the checkout (such as name, email address and payment details), which goes directly to Freemius. The browser opens the checkout, so Freemius also receives the IP address and browser details.
+* **Terms of service:** https://freemius.com/terms/
+* **Privacy policy:** https://freemius.com/privacy/
+
+= Demo site (bblockswp.com) =
+The **Demos** page of the plugin's dashboard links to demo pages. The dashboard itself loads nothing from the demo site; a demo opens on the demo site in a new browser tab.
+
+* **When:** Only when an administrator clicks a demo.
+* **Data sent:** The browser opens the demo page, so the demo site receives the IP address and browser details. Nothing from your site is sent.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
 
 
 == Third-Party Libraries ==
 
 This plugin bundles the following third-party JavaScript/PHP libraries.
 
-= Freemius Lite SDK =
+= Freemius Lite SDK 2.3.2 =
 * **Source:** [https://bplugins.com/](https://bplugins.com/)
 * **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
 * **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
-* **Purpose:** Provides an opt-in consent form for usage tracking and analytics to help improve the plugin. No data is sent before explicit user consent.
-* **External Services:** Communicates with `api.bplugins.com` (activation events) and `wp.freemius.com` (opt-in processing) only after user opt-in. See [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/) and [Freemius Privacy Policy](https://freemius.com/privacy/).
+* **Purpose:** Shows the optional usage-tracking opt-in, in `vendor/freemius-lite`. Nothing about your site is sent before an administrator opts in; see **Usage tracking** under External services.
 
-= Freemius SDK =
-* **Source:** [https://freemius.com/](https://freemius.com/)
-* **GitHub:** [https://github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
-* **License:** GPLv3 – [https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt](https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt)
-* **Purpose:** Provides opt-in usage tracking and analytics to help improve the plugin.
+= Libraries bundled into the build =
+These are compiled into the JavaScript in `build/`. Their readable source is in `node_modules` after the build steps under Source Code.
+
+* **React Router (react-router-dom) 7.18:** Page navigation inside the plugin's dashboard, compiled into `build/admin/dashboard.js`. MIT. https://github.com/remix-run/react-router
+* **Immer 11.2.14:** Updates nested block settings in the editor, compiled into `build/index.js`. MIT. https://github.com/immerjs/immer
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+* Purpose: Shared library of the admin dashboard components and the block editor controls. In this plugin it makes no requests of its own; the dashboard's links are listed under External services.

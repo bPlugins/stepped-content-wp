@@ -12,15 +12,9 @@ $stpIsTitle			= $attributes['isTitle'] ?? true;
 $stpTitle			= $attributes['title'] ?? __( 'Step Title', 'stepped-content' );
 $stpStep			= $attributes['step'] ?? 1;
 
-$stpStepCSS = "
-	#$stpId .instructions{
-		" . GetCSS::getBackgroundCSS( $stpBackground ) . "
-	}
-	#$stpId .instructions .instructionTitle,
-	#$stpId .instructions .instructionContent{
-		color: $stpContentColor;
-	}
-";
+// Every value is allow-listed by GetCSS (colours, gradients, lengths, keywords, esc_url_raw() image URL); an invalid value prints nothing.
+$stpStepCSS = "#$stpId .instructions{" . GetCSS::getBackgroundCSS( $stpBackground ) . '}'
+	. "#$stpId .instructions .instructionTitle, #$stpId .instructions .instructionContent{" . GetCSS::isValidCSS( 'color', GetCSS::sanitizeColor( $stpContentColor ) ) . '}';
 ?>
 <div
 	<?php echo get_block_wrapper_attributes( [ 'class' => 'stpStep' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped internally by get_block_wrapper_attributes(). ?>
