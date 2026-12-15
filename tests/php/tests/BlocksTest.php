@@ -73,8 +73,32 @@ class BlocksTest extends WP_UnitTestCase {
 		$html = do_blocks( '<!-- wp:stp/step {"contentColor":"#ff0000","background":{"color":"#00ff00"}} --><!-- /wp:stp/step -->' );
 
 		$this->assertSame( 1, preg_match( "/id='(stpStep-\d+)'/", $html, $m ) );
-		$this->assertStringContainsString( '#' . $m[1] . ' .instructions', $html, 'CSS is scoped to this instance' );
-		$this->assertStringContainsString( 'background: #00ff00;', $html );
-		$this->assertStringContainsString( 'color: #ff0000;', $html );
+		$this->assertStringNotContainsString( '<style', $html, 'The CSS goes out through wp_add_inline_style(), not inside the block' );
+
+		$css = $this->step_inline_css();
+		$this->assertStringContainsString( '#' . $m[1] . ' .instructions', $css, 'CSS is scoped to this instance' );
+		$this->assertStringContainsString( 'background: #00ff00;', $css );
+		$this->assertStringContainsString( 'color: #ff0000;', $css );
+	}
+
+	public function test_step_image_url_keeps_its_query_string() {
+		// & as saved by an administrator, and &amp; as kses saves it for users without unfiltered_html.
+		foreach ( [ 'https://a.test/x.jpg?w=8\u0026h=6', 'https://a.test/y.jpg?w=8\u0026amp;h=6' ] as $url ) {
+			do_blocks( '<!-- wp:stp/step {"background":{"type":"image","image":{"url":"' . $url . '"}}} --><!-- /wp:stp/step -->' );
+		}
+
+		$css = $this->step_inline_css();
+		$this->assertStringContainsString( 'url(https://a.test/x.jpg?w=8&h=6)', $css );
+		$this->assertStringContainsString( 'url(https://a.test/y.jpg?w=8&h=6)', $css );
+		$this->assertStringNotContainsString( '&amp;', $css );
+	}
+
+	/**
+	 * The inline CSS added to the step style handle so far.
+	 *
+	 * @return string
+	 */
+	private function step_inline_css() {
+		return implode( "\n", (array) wp_styles()->get_data( 'stepped-content-step', 'after' ) );
 	}
 }
