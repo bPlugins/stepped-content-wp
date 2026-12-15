@@ -28,13 +28,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * function without a name, so a second copy can never clash.
  */
 $stp_pro_is_active = static function () {
-	$plugins = wp_get_active_and_valid_plugins();
+	// The active_plugins options hold the plugin basenames, the same list WordPress loads plugins from.
+	$plugins = (array) get_option( 'active_plugins', [] );
 	if ( is_multisite() ) {
-		$plugins = array_merge( $plugins, wp_get_active_network_plugins() );
+		$plugins = array_merge( $plugins, array_keys( (array) get_site_option( 'active_sitewide_plugins', [] ) ) );
 	}
 
 	foreach ( $plugins as $plugin ) {
-		if ( 0 === strpos( plugin_basename( $plugin ), 'stepped-content-pro/' ) ) {
+		if ( is_string( $plugin ) && 0 === strpos( $plugin, 'stepped-content-pro/' ) ) {
 			return true;
 		}
 	}
