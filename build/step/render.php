@@ -15,13 +15,17 @@ $stpStep			= $attributes['step'] ?? 1;
 // Every value is allow-listed by GetCSS (colours, gradients, lengths, keywords, esc_url_raw() image URL); an invalid value prints nothing.
 $stpStepCSS = "#$stpId .instructions{" . GetCSS::getBackgroundCSS( $stpBackground ) . '}'
 	. "#$stpId .instructions .instructionTitle, #$stpId .instructions .instructionContent{" . GetCSS::isValidCSS( 'color', GetCSS::sanitizeColor( $stpContentColor ) ) . '}';
+
+// Printed with wp_add_inline_style(), not inside the block: esc_html() would turn the & of an image URL's query
+// string into &amp; and break the image. An empty handle without a file carries the CSS of every step on the page.
+wp_register_style( 'stepped-content-step', false, [], STP_VERSION );
+wp_enqueue_style( 'stepped-content-step' );
+wp_add_inline_style( 'stepped-content-step', $stpStepCSS );
 ?>
 <div
 	<?php echo get_block_wrapper_attributes( [ 'class' => 'stpStep' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped internally by get_block_wrapper_attributes(). ?>
 	id='<?php echo esc_attr( $stpId ); ?>'
 >
-	<style><?php echo esc_html( $stpStepCSS ); ?></style>
-
 	<div class='instructions'>
 		<?php if ( $stpIsTitle ) { ?>
 			<h2 class='instructionTitle'>

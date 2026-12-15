@@ -194,6 +194,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Update:** The readme lists the external services and where to find the source code.
 * **Update:** The plugin header licence matches the readme.
 * **Update:** Tested up to WordPress 7.2.
+* **Fix:** Step background images with a query string (&) in their URL load again.
+* **Update:** Checking whether Stepped Content Pro is active no longer uses a private WordPress function.
+* **Update:** Removed the empty English (en_US) language files; translations come from WordPress.org.
 
 = 1.0.10 - 02 Dec 2026 =
 * **Improvement:** Admin dashboard and plugin page links updated.

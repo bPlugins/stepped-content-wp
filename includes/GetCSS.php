@@ -242,7 +242,9 @@ class GetCSS {
 			return '';
 		}
 
-		$url = esc_url_raw( trim( $url ), [ 'http', 'https' ] );
+		// Users without unfiltered_html save block attributes through kses, which stores & as &amp;. Decode it first,
+		// or the ; of &amp; is percent-encoded below and the image URL breaks.
+		$url = esc_url_raw( wp_specialchars_decode( trim( $url ), ENT_QUOTES ), [ 'http', 'https' ] );
 
 		if ( '' === $url ) {
 			return '';
