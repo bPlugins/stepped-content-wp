@@ -179,11 +179,17 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 == Changelog ==
 
 = 1.1.0 - 14 Dec 2026 =
-* **New:** Settings page with a "Delete data on uninstall" option.
-* **Fix:** Security hardening for block settings and the Done button link.
-* **Fix:** Free and Pro can now be active at the same time.
-* **Fix:** Step background images with & in the URL.
+* **New:** Settings page with a "Delete data on uninstall" option, off by default.
+* **Fix:** Block colour, height and background values are checked before they reach the page.
+* **Fix:** The Done button link accepts only safe link types.
+* **Fix:** Free and Pro can now be active at the same time: the free plugin pauses while Pro is active.
+* **Fix:** Step background images with & in the URL load again.
+* **Fix:** The block no longer changes the Dashicons font on the whole page.
+* **Fix:** Dashboard scripts and editor styles load only where they are needed.
 * **Update:** The dashboard no longer contacts outside servers.
+* **Update:** All settings are kept in one option; old settings move in automatically.
+* **Update:** Clearer readme and Pro wording, with the external services and source code listed.
+* **Update:** Removed the empty English (en_US) language files.
 * **Update:** Tested up to WordPress 7.2.
 
 = 1.0.10 - 02 Dec 2026 =
