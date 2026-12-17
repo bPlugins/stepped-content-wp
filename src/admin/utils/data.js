@@ -84,11 +84,17 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '1.1.0 - 14 Dec 2026',
 			type: 'new',
 			list: [
-				'<strong>New:</strong> Settings page with a "Delete data on uninstall" option.',
-				'<strong>Fix:</strong> Security hardening for block settings and the Done button link.',
-				'<strong>Fix:</strong> Free and Pro can now be active at the same time.',
-				'<strong>Fix:</strong> Step background images with & in the URL.',
+				'<strong>New:</strong> Settings page with a "Delete data on uninstall" option, off by default.',
+				'<strong>Fix:</strong> Block colour, height and background values are checked before they reach the page.',
+				'<strong>Fix:</strong> The Done button link accepts only safe link types.',
+				'<strong>Fix:</strong> Free and Pro can now be active at the same time: the free plugin pauses while Pro is active.',
+				'<strong>Fix:</strong> Step background images with & in the URL load again.',
+				'<strong>Fix:</strong> The block no longer changes the Dashicons font on the whole page.',
+				'<strong>Fix:</strong> Dashboard scripts and editor styles load only where they are needed.',
 				'<strong>Update:</strong> The dashboard no longer contacts outside servers.',
+				'<strong>Update:</strong> All settings are kept in one option; old settings move in automatically.',
+				'<strong>Update:</strong> Clearer readme and Pro wording, with the external services and source code listed.',
+				'<strong>Update:</strong> Removed the empty English (en_US) language files.',
 				'<strong>Update:</strong> Tested up to WordPress 7.2.'
 			]
 		},
