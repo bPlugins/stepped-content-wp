@@ -179,24 +179,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 == Changelog ==
 
 = 1.1.0 - 14 Dec 2026 =
-* **New:** Settings page with a "Delete data on uninstall" option, off by default.
-* **Fix:** Colour, height and background values of the blocks are checked before they reach the page.
-* **Fix:** The Done button link accepts only safe link types.
-* **Fix:** The free plugin no longer applies Pro-only button settings saved with Stepped Content Pro.
-* **Fix:** Free and Pro never deactivate each other: the free plugin pauses while Pro is active.
-* **Fix:** The block no longer changes the Dashicons font on the whole page.
-* **Fix:** Dashboard scripts load only on the plugin's own page.
-* **Fix:** The editor no longer loads the styles of Pro-only controls.
-* **Fix:** Step background images with a query string (&) in their URL load again.
-* **Update:** The dashboard contacts no outside server: Pricing and Feature Comparison use bundled data and images.
-* **Update:** All settings are kept in one option; the old option moves in automatically.
-* **Update:** Clearer wording about Pro features in the editor, the dashboard and the readme.
-* **Update:** Removed the Black Friday sale page and banner.
-* **Update:** The readme lists the external services and where to find the source code.
-* **Update:** The plugin header licence matches the readme.
+* **New:** Settings page with a "Delete data on uninstall" option.
+* **Fix:** Security hardening for block settings and the Done button link.
+* **Fix:** Free and Pro can now be active at the same time.
+* **Fix:** Step background images with & in the URL.
+* **Update:** The dashboard no longer contacts outside servers.
 * **Update:** Tested up to WordPress 7.2.
-* **Update:** Checking whether Stepped Content Pro is active no longer uses a private WordPress function.
-* **Update:** Removed the empty English (en_US) language files; translations come from WordPress.org.
 
 = 1.0.10 - 02 Dec 2026 =
 * **Improvement:** Admin dashboard and plugin page links updated.

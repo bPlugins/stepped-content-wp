@@ -84,24 +84,12 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '1.1.0 - 14 Dec 2026',
 			type: 'new',
 			list: [
-				'<strong>New:</strong> Settings page with a "Delete data on uninstall" option, off by default.',
-				'<strong>Fix:</strong> Colour, height and background values of the blocks are checked before they reach the page.',
-				'<strong>Fix:</strong> The Done button link accepts only safe link types.',
-				'<strong>Fix:</strong> The free plugin no longer applies Pro-only button settings saved with Stepped Content Pro.',
-				'<strong>Fix:</strong> Free and Pro never deactivate each other: the free plugin pauses while Pro is active.',
-				'<strong>Fix:</strong> The block no longer changes the Dashicons font on the whole page.',
-				'<strong>Fix:</strong> Dashboard scripts load only on the plugin\'s own page.',
-				'<strong>Fix:</strong> The editor no longer loads the styles of Pro-only controls.',
-				'<strong>Fix:</strong> Step background images with a query string (&) in their URL load again.',
-				'<strong>Update:</strong> The dashboard contacts no outside server: Pricing and Feature Comparison use bundled data and images.',
-				'<strong>Update:</strong> All settings are kept in one option; the old option moves in automatically.',
-				'<strong>Update:</strong> Clearer wording about Pro features in the editor, the dashboard and the readme.',
-				'<strong>Update:</strong> Removed the Black Friday sale page and banner.',
-				'<strong>Update:</strong> The readme lists the external services and where to find the source code.',
-				'<strong>Update:</strong> The plugin header licence matches the readme.',
-				'<strong>Update:</strong> Tested up to WordPress 7.2.',
-				'<strong>Update:</strong> Checking whether Stepped Content Pro is active no longer uses a private WordPress function.',
-				'<strong>Update:</strong> Removed the empty English (en_US) language files; translations come from WordPress.org.'
+				'<strong>New:</strong> Settings page with a "Delete data on uninstall" option.',
+				'<strong>Fix:</strong> Security hardening for block settings and the Done button link.',
+				'<strong>Fix:</strong> Free and Pro can now be active at the same time.',
+				'<strong>Fix:</strong> Step background images with & in the URL.',
+				'<strong>Update:</strong> The dashboard no longer contacts outside servers.',
+				'<strong>Update:</strong> Tested up to WordPress 7.2.'
 			]
 		},
 		{
