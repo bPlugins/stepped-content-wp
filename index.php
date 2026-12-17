@@ -43,21 +43,7 @@ $stp_pro_is_active = static function () {
 	return false;
 };
 
-if ( function_exists( 'stp_fs' ) || $stp_pro_is_active() ) {
-	add_action(
-		'admin_notices',
-		static function () {
-			global $pagenow;
-			if ( 'plugins.php' !== $pagenow || ! current_user_can( 'activate_plugins' ) ) {
-				return;
-			}
-			printf(
-				'<div class="notice notice-info is-dismissible"><p>%s</p></div>',
-				esc_html__( 'Stepped Content Pro is active, so the free Stepped Content plugin is paused. Pro includes everything it does, so you can deactivate the free plugin.', 'stepped-content' )
-			);
-		}
-	);
-} else {
+if ( ! function_exists( 'stp_fs' ) && ! $stp_pro_is_active() ) {
 	define( 'STP_VERSION', '1.1.0' );
 	define( 'STP_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'STP_DIR_PATH', plugin_dir_path( __FILE__ ) );

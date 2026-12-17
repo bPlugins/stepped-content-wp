@@ -2285,11 +2285,7 @@ msgstr ""
 msgid "Plugin data will be kept when the plugin is uninstalled."
 msgstr ""
 
-#: index.php:56
-msgid "Stepped Content Pro is active, so the free Stepped Content plugin is paused. Pro includes everything it does, so you can deactivate the free plugin."
-msgstr ""
-
-#: index.php:140
+#: index.php:126
 msgid "Help & Demos"
 msgstr ""
 
