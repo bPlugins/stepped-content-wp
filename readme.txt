@@ -187,6 +187,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Fix:** The block no longer changes the Dashicons font on the whole page.
 * **Fix:** Dashboard scripts load only on the plugin's own page.
 * **Fix:** The editor no longer loads the styles of Pro-only controls.
+* **Fix:** Step background images with a query string (&) in their URL load again.
 * **Update:** The dashboard contacts no outside server: Pricing and Feature Comparison use bundled data and images.
 * **Update:** All settings are kept in one option; the old option moves in automatically.
 * **Update:** Clearer wording about Pro features in the editor, the dashboard and the readme.
@@ -194,7 +195,6 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Update:** The readme lists the external services and where to find the source code.
 * **Update:** The plugin header licence matches the readme.
 * **Update:** Tested up to WordPress 7.2.
-* **Fix:** Step background images with a query string (&) in their URL load again.
 * **Update:** Checking whether Stepped Content Pro is active no longer uses a private WordPress function.
 * **Update:** Removed the empty English (en_US) language files; translations come from WordPress.org.
 
