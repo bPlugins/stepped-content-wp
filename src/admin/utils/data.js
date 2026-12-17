@@ -92,6 +92,7 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Fix:</strong> The block no longer changes the Dashicons font on the whole page.',
 				'<strong>Fix:</strong> Dashboard scripts load only on the plugin\'s own page.',
 				'<strong>Fix:</strong> The editor no longer loads the styles of Pro-only controls.',
+				'<strong>Fix:</strong> Step background images with a query string (&) in their URL load again.',
 				'<strong>Update:</strong> The dashboard contacts no outside server: Pricing and Feature Comparison use bundled data and images.',
 				'<strong>Update:</strong> All settings are kept in one option; the old option moves in automatically.',
 				'<strong>Update:</strong> Clearer wording about Pro features in the editor, the dashboard and the readme.',
@@ -99,7 +100,6 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Update:</strong> The readme lists the external services and where to find the source code.',
 				'<strong>Update:</strong> The plugin header licence matches the readme.',
 				'<strong>Update:</strong> Tested up to WordPress 7.2.',
-				'<strong>Fix:</strong> Step background images with a query string (&) in their URL load again.',
 				'<strong>Update:</strong> Checking whether Stepped Content Pro is active no longer uses a private WordPress function.',
 				'<strong>Update:</strong> Removed the empty English (en_US) language files; translations come from WordPress.org.'
 			]
