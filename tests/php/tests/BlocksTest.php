@@ -42,16 +42,27 @@ class BlocksTest extends WP_UnitTestCase {
 
 		$this->assertIsArray( $props );
 		$this->assertArrayHasKey( 'attributes', $props );
-		$this->assertArrayHasKey( 'content', $props );
-		$this->assertStringContainsString( 'stpStep', $props['content'], 'The rendered steps travel inside the props' );
-		$this->assertMatchesRegularExpression( '/<p[^>]*>hello<\/p>/', $props['content'] );
+		$this->assertArrayNotHasKey( 'content', $props, 'The steps are not carried in the attribute' );
+		$this->assertMatchesRegularExpression( "/<div class='stpStepsSource'>.*stpStep.*<p[^>]*>hello<\\/p>/s", $html, 'The rendered steps are printed inside the wrapper' );
+	}
+
+	// Text typed as "<img onerror>" is saved as &lt;img…&gt;. It must reach the page as text, never as a tag.
+	public function test_escaped_step_text_stays_text() {
+		$html = do_blocks( '<!-- wp:stp/content --><div class="wp-block-stp-content"><!-- wp:stp/step {"title":"A"} --><!-- wp:paragraph --><p>&lt;img src=x onerror=alert(1)&gt;</p><!-- /wp:paragraph --><!-- /wp:stp/step --></div><!-- /wp:stp/content -->' );
+
+		$this->assertStringContainsString( '&lt;img src=x onerror=alert(1)&gt;', $html );
+		$this->assertStringNotContainsString( '<img', $html );
+
+		preg_match( "/data-props='([^']*)'/", $html, $m );
+		$this->assertStringNotContainsString( '&lt;', $m[1], 'No markup characters inside data-props' );
+		$this->assertStringNotContainsString( '<', html_entity_decode( $m[1], ENT_QUOTES ), 'The decoded attribute holds no < either' );
 	}
 
 	public function test_step_block_renders_title_and_inner_content() {
 		$html = do_blocks( '<!-- wp:stp/step {"title":"Setup","step":3} --><!-- wp:paragraph --><p>inner</p><!-- /wp:paragraph --><!-- /wp:stp/step -->' );
 
 		$this->assertStringContainsString( 'stpStep', $html );
-		$this->assertMatchesRegularExpression( '/<h2 class=\'instructionTitle\'>\s*3\. Setup\s*<\/h2>/', $html );
+		$this->assertMatchesRegularExpression( '/<h2 class=\'stpInstructionTitle\'>\s*3\. Setup\s*<\/h2>/', $html );
 		$this->assertMatchesRegularExpression( '/<p[^>]*>inner<\/p>/', $html, 'Inner blocks render inside the step' );
 	}
 
@@ -65,7 +76,7 @@ class BlocksTest extends WP_UnitTestCase {
 	public function test_step_title_can_be_hidden() {
 		$html = do_blocks( '<!-- wp:stp/step {"isTitle":false,"title":"Hidden"} --><!-- /wp:stp/step -->' );
 
-		$this->assertStringNotContainsString( '<h2 class=\'instructionTitle\'>', $html, 'No heading; the scoped CSS may still name the class' );
+		$this->assertStringNotContainsString( '<h2 class=\'stpInstructionTitle\'>', $html, 'No heading; the scoped CSS may still name the class' );
 		$this->assertStringNotContainsString( 'Hidden', $html );
 	}
 
@@ -76,7 +87,7 @@ class BlocksTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( '<style', $html, 'The CSS goes out through wp_add_inline_style(), not inside the block' );
 
 		$css = $this->step_inline_css();
-		$this->assertStringContainsString( '#' . $m[1] . ' .instructions', $css, 'CSS is scoped to this instance' );
+		$this->assertStringContainsString( '#' . $m[1] . ' .stpInstructions', $css, 'CSS is scoped to this instance' );
 		$this->assertStringContainsString( 'background: #00ff00;', $css );
 		$this->assertStringContainsString( 'color: #ff0000;', $css );
 	}

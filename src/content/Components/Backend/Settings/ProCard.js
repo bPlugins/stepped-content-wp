@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 
 import Button from '../../../../../../bpl-tools/Components/Button/Button';
-import '../../../../../../bpl-tools/ProControls/AdvertiseCard/style.scss';
+import '../../../../../../bpl-tools/Components/AdvertiseCard/style.scss';
 
 // The free plugin's own Pro card: the same look as the bpl-tools AdvertiseCard, with plain wording and no premium branch
 const ProCard = ({ planLink }) => <div className='bPlAdvertiseCard getPro'>

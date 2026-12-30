@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Stepped Content
  * Description: Seamlessly organize your information into interactive steps.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/stepped-content/
@@ -44,7 +44,7 @@ $stp_pro_is_active = static function () {
 };
 
 if ( ! function_exists( 'stp_fs' ) && ! $stp_pro_is_active() ) {
-	define( 'STP_VERSION', '1.1.0' );
+	define( 'STP_VERSION', '1.1.1' );
 	define( 'STP_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'STP_DIR_PATH', plugin_dir_path( __FILE__ ) );
 

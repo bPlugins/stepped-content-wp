@@ -51,22 +51,22 @@ const Edit = props => {
 		<div {...blockProps} id={id}>
 			<style dangerouslySetInnerHTML={{
 				__html: `
-				#${id} .instructions{
+				#${id} .stpInstructions{
 					${getBackgroundCSS(background) || ''}
 				}
-				#${id} .instructions .instructionTitle,
-				#${id} .instructions .instructionContent{
+				#${id} .stpInstructions .stpInstructionTitle,
+				#${id} .stpInstructions .stpInstructionContent{
 					${isValidCSS('color', contentColor)}
 				}
 				`.replace(/\s+/g, ' ')
 			}} />
 
-			<div className='instructions'>
-				{isTitle && <h2 className='instructionTitle'>
+			<div className='stpInstructions'>
+				{isTitle && <h2 className='stpInstructionTitle'>
 					{currentStep}. {title}
 				</h2>}
 
-				<div className='instructionContent'>
+				<div className='stpInstructionContent'>
 					<InnerBlocks template={STEP_TEMPLATE} />
 				</div>
 			</div>

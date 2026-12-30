@@ -9,20 +9,20 @@ const Settings = ({ attributes, setAttributes }) => {
 
 	return <InspectorControls>
 		<PanelBody className='bPlPanelBody' title={__('Step Settings', 'stepped-content')}>
-			<Label className='mb5'>{__('Duration:', 'stepped-content')}</Label>
+			<Label className='bPlMB5'>{__('Duration:', 'stepped-content')}</Label>
 
-			<PanelRow className='mt0 gap15'>
-				<PanelRow className='mt0 gap5'>
+			<PanelRow className='bPlMT0 bPlGap15'>
+				<PanelRow className='bPlMT0 bPlGap5'>
 					<Label className=''>{__('H:', 'stepped-content')}</Label>
 					<NumberControl value={duration['h']} onChange={val => setAttributes({ duration: { ...duration, h: parseInt(val) || 0 } })} min={0} max={100} />
 				</PanelRow>
 
-				<PanelRow className='mt0 gap5'>
+				<PanelRow className='bPlMT0 bPlGap5'>
 					<Label className=''>{__('M:', 'stepped-content')}</Label>
 					<NumberControl value={duration['m']} onChange={val => setAttributes({ duration: { ...duration, m: parseInt(val) || 0 } })} min={0} max={60} />
 				</PanelRow>
 
-				<PanelRow className='mt0 gap5'>
+				<PanelRow className='bPlMT0 bPlGap5'>
 					<Label className=''>{__('S:', 'stepped-content')}</Label>
 					<NumberControl value={duration['s']} onChange={val => setAttributes({ duration: { ...duration, s: parseInt(val) || 0 } })} min={0} max={60} />
 				</PanelRow>

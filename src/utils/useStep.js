@@ -38,7 +38,7 @@ const useStep = (data, allStepEls) => {
 		stepEls.forEach((stepEl, index) => {
 			const elStep = index + 1;
 
-			elStep === changedStep ? stepEl.classList.add('running') : stepEl.classList.remove('running');
+			elStep === changedStep ? stepEl.classList.add('stpRunning') : stepEl.classList.remove('stpRunning');
 
 			stepEl.style.transform = `translate3d(${elStep < changedStep ? '-110%' : elStep > changedStep ? '110%' : '0px'}, 0px, 0px)`;
 		});

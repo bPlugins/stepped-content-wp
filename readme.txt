@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, stepped, documentation, stepped content, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -115,7 +115,7 @@ Everything you need to build a clean and modern content display:
 = Download & Upload: =
 1. Download the **Stepped Content** plugin (*.zip file*)
 2. In your admin area, go to the Plugins menu and click on **Add New**
-3. Click on **Upload Plugin** and choose the **`step.zip`** file and click on **Install Now**
+3. Click on **Upload Plugin** and choose the **`stepped-content.zip`** file and click on **Install Now**
 4. Activate the plugin and Enjoy!
 
 = Manually: =
@@ -178,6 +178,17 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.1.1 - 30 Dec 2026 =
+* **Fix:** Text typed into a step can no longer turn into HTML on the page (security fix).
+* **Fix:** Code and preformatted blocks inside a step keep their line breaks.
+* **Update:** Front-end CSS classes now start with "stp" (for example stpPrevBtn, stpRunning); update any custom CSS written for the old names.
+* **Update:** The editor's Pro notices use a new icon, and Feature Comparison no longer tags rows as "Pro only".
+* **Update:** New dashboard thumbnail.
+* **Update:** Deleting the plugin also removes the usage-tracking opt-in data stored on the site.
+* **Update:** The translation template lists only strings the plugin shows.
+* **Update:** The readme names the right zip file and lists api.freemius.com.
+* **Update:** Shared components updated to bpl-tools 3.2.1 and Freemius Lite 2.3.5.
+
 = 1.1.0 - 14 Dec 2026 =
 * **New:** Settings page with a "Delete data on uninstall" option, off by default.
 * **Fix:** Block colour, height and background values are checked before they reach the page.
@@ -237,8 +248,8 @@ The JavaScript and CSS in the `build` folder are compiled. Their human-readable 
 
 * **Plugin source code:** [https://github.com/bPlugins/stepped-content-wp](https://github.com/bPlugins/stepped-content-wp)
 * **Source of each release:** every release from 1.1.0 on has a [tag](https://github.com/bPlugins/stepped-content-wp/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.0.0](https://github.com/bPlugins/bpl-tools/tree/v3.0.0)
-* **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.2](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.2). Its `src` folder holds the source of `vendor/freemius-lite/build`.
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1)
+* **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.5](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.5). Its `src` folder holds the source of `vendor/freemius-lite/build`.
 
 To build it yourself, with Node.js 20.19 or later:
 
@@ -254,11 +265,14 @@ You can also report bugs and contribute on GitHub.
 
 This plugin can connect to the services below. Each one is contacted only after the action described for it, and none of them is contacted when the plugin is simply installed and active. The Stepped Content block itself loads nothing from other sites.
 
-= Usage tracking (Freemius Lite: wp.freemius.com and api.bplugins.com) =
+= Usage tracking (Freemius Lite: wp.freemius.com and api.bplugins.com; api.freemius.com) =
 Optional and off by default. After activation an administrator sees an opt-in screen; nothing about your site is sent if they click **Skip**. They can opt out later from the plugin's row on the Plugins screen.
 
 * **When:** Only after an administrator clicks **Allow & Continue** on the opt-in screen. Their browser then sends the opt-in to wp.freemius.com. From then on your web server contacts api.bplugins.com (which passes it on to Freemius, the service bPlugins sells the Pro plugin through): once right after the opt-in, to load the Freemius account that was just created; each time the plugin is activated or deactivated; and when an administrator changes the tracking permissions or opts out from the plugin's row on the Plugins screen.
-* **Data sent:** With the opt-in: the administrator's first and last name and email address, the site's name, site address and admin address, the WordPress, PHP, plugin and SDK versions, an anonymous ID for the site, and whether they allowed marketing emails. Right after the opt-in: the Freemius user ID and its access keys; the account details that come back are stored in the site's database. With each activation: the site address, name and language, the WordPress, PHP, plugin and SDK versions, and the anonymous ID. With each deactivation: the anonymous ID, the site address and the SDK version. With a permissions change or opt-out: the new choices, the site address and the SDK version. Each activation, deactivation, permissions change and opt-out also carries the site's Freemius install ID and its access keys, which identify the site to the service.
+* **Data sent:** With the opt-in: the administrator's first and last name and email address; the site's name, address and language; the WordPress, PHP, plugin and SDK versions; the plugin's slug, Freemius ID and public key; whether the plugin is the premium version and is active; whether the site runs on localhost; an anonymous ID for the site; the address in the site's admin that Freemius sends the administrator back to; and two permission settings (diagnostic info: on; list of plugins and themes: off, and the plugin never sends that list). Right after the opt-in: the Freemius user ID and its access keys; the account details that come back are stored in the site's database. With each activation: the site address, name and language, the WordPress, PHP, plugin and SDK versions, and the anonymous ID. With each deactivation: the anonymous ID, the site address and the SDK version. With a permissions change or opt-out: the new choice, the site address and the SDK version. Each activation, deactivation, permissions change and opt-out also carries the site's Freemius install ID and its access keys, which identify the site to the service.
+* **When another plugin loads the full Freemius SDK:** if a different plugin on the site loads the full Freemius SDK, this plugin uses that SDK instead. Its opt-in then sends the same data, also only after an administrator clicks **Allow & Continue**, directly to api.freemius.com instead of through api.bplugins.com.
+* **Opting out:** takes effect on the site at once, even if api.bplugins.com cannot be reached. Once an administrator opts out of diagnostic info, the activation and deactivation reports stop.
+* **Deleting the plugin:** removes the opt-in data the SDK stored on the site and sends nothing.
 * **Opt-in screen:** it uses only images bundled with the plugin, so opening it contacts no other site.
 * **Terms of service:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/
 * **Privacy policy:** https://bplugins.com/privacy-policy/ and https://freemius.com/privacy/
@@ -284,7 +298,7 @@ The **Demos** page of the plugin's dashboard links to demo pages. The dashboard 
 
 This plugin bundles the following third-party JavaScript/PHP libraries.
 
-= Freemius Lite SDK 2.3.2 =
+= Freemius Lite SDK 2.3.5 =
 * **Source:** [https://bplugins.com/](https://bplugins.com/)
 * **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
 * **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)

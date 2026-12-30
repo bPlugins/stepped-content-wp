@@ -81,6 +81,21 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
+			version: '1.1.1 - 30 Dec 2026',
+			type: 'fix',
+			list: [
+				'<strong>Fix:</strong> Text typed into a step can no longer turn into HTML on the page (security fix).',
+				'<strong>Fix:</strong> Code and preformatted blocks inside a step keep their line breaks.',
+				'<strong>Update:</strong> Front-end CSS classes now start with "stp" (for example stpPrevBtn, stpRunning); update any custom CSS written for the old names.',
+				'<strong>Update:</strong> The editor\'s Pro notices use a new icon, and Feature Comparison no longer tags rows as "Pro only".',
+				'<strong>Update:</strong> New dashboard thumbnail.',
+				'<strong>Update:</strong> Deleting the plugin also removes the usage-tracking opt-in data stored on the site.',
+				'<strong>Update:</strong> The translation template lists only strings the plugin shows.',
+				'<strong>Update:</strong> The readme names the right zip file and lists api.freemius.com.',
+				'<strong>Update:</strong> Shared components updated to bpl-tools 3.2.1 and Freemius Lite 2.3.5.'
+			]
+		},
+		{
 			version: '1.1.0 - 14 Dec 2026',
 			type: 'new',
 			list: [

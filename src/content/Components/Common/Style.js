@@ -19,8 +19,8 @@ const Style = ({ attributes, id }) => {
 	const navSl = `${mainSl} .stpNav`;
 	const menuSl = `${mainSl} .stpMenu`;
 	const menuLiSl = `${menuSl} ol li`;
-	const numberCountLiSl = `${menuSl} .numberCount li`;
-	const controlsSl = `${mainSl} .stpStepsWrapper .sptStepsControls`;
+	const numberCountLiSl = `${menuSl} .stpNumberCount li`;
+	const controlsSl = `${mainSl} .stpStepsWrapper .stpStepsControls`;
 
 	// Every attribute value goes through isValidCSS()/sanitizeCSSValue(): an empty or unsafe value prints nothing
 	return <style dangerouslySetInnerHTML={{
@@ -38,7 +38,7 @@ const Style = ({ attributes, id }) => {
 		${navSl} h2{
 			${isValidCSS('color', titleColor)}
 		}
-		${navSl} .remainingTime{
+		${navSl} .stpRemainingTime{
 			${isValidCSS('color', remainingTimeColor)}
 		}
 		${mainSl} .stpSection{
@@ -50,20 +50,20 @@ const Style = ({ attributes, id }) => {
 		${menuLiSl} a{
 			${isValidCSS('color', getFadedHex(textColor))}
 		}
-		${menuLiSl}.complete a, ${menuLiSl}.running a{
+		${menuLiSl}.stpComplete a, ${menuLiSl}.stpRunning a{
 			${isValidCSS('color', textColor)}
 		}
-		${numberCountLiSl}.complete a span::before, ${numberCountLiSl}.running a span::before{
+		${numberCountLiSl}.stpComplete a span::before, ${numberCountLiSl}.stpRunning a span::before{
 			${isValidCSS('background-color', themeColor)}
 		}
 
-		${controlsSl} .prevBtn{
+		${controlsSl} .stpPrevBtn{
 			${getColorsCSS(back?.colors)}
 		}
-		${controlsSl} .nextBtn{
+		${controlsSl} .stpNextBtn{
 			${getColorsCSS(next?.colors)}
 		}
-		${controlsSl} .doneBtn{
+		${controlsSl} .stpDoneBtn{
 			${getColorsCSS(done?.colors)}
 		}
 		`.replace(/\s+/g, ' ')

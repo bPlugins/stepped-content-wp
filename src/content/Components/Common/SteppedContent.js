@@ -25,17 +25,17 @@ const SteppedContent = ({ attributes, useStep, children }) => {
 
 	return <div className='stpContent'>
 		<nav className='stpNav'>
-			{mobileMenuActive ? <a href='#' role='button' aria-expanded='true' className='menuClose' title={__('Close Menu', 'stepped-content')} aria-label={__('Close Menu', 'stepped-content')} onClick={e => {
+			{mobileMenuActive ? <a href='#' role='button' aria-expanded='true' className='stpMenuClose' title={__('Close Menu', 'stepped-content')} aria-label={__('Close Menu', 'stepped-content')} onClick={e => {
 				e.preventDefault();
 				setMobileMenuActive('');
-			}} onKeyDown={e => onSpaceKey(e, () => setMobileMenuActive(''))}>{closeIcon}</a> : <a href='#' role='button' aria-expanded='false' className='menuOpen' title={__('Open Menu', 'stepped-content')} aria-label={__('Open Menu', 'stepped-content')} onClick={e => {
+			}} onKeyDown={e => onSpaceKey(e, () => setMobileMenuActive(''))}>{closeIcon}</a> : <a href='#' role='button' aria-expanded='false' className='stpMenuOpen' title={__('Open Menu', 'stepped-content')} aria-label={__('Open Menu', 'stepped-content')} onClick={e => {
 				e.preventDefault();
-				setMobileMenuActive('active');
-			}} onKeyDown={e => onSpaceKey(e, () => setMobileMenuActive('active'))}>{menuIcon}</a>}
+				setMobileMenuActive('stpActive');
+			}} onKeyDown={e => onSpaceKey(e, () => setMobileMenuActive('stpActive'))}>{menuIcon}</a>}
 
 			<h2>{title}</h2>
 
-			<div className='remainingTime'>
+			<div className='stpRemainingTime'>
 				{clockIcon}
 				{remainingText}
 			</div>
@@ -43,8 +43,8 @@ const SteppedContent = ({ attributes, useStep, children }) => {
 
 		<div className='stpSection' onClick={() => setMobileMenuActive('')}>
 			<nav className={`stpMenu ${mobileMenuActive}`} aria-label={__('Steps', 'stepped-content')}>
-				<ol className='numberCount'>
-					{data.length ? data.map((d) => <li key={d.step} className={d.step === step ? 'running' : d.step < step ? 'complete' : ''}>
+				<ol className='stpNumberCount'>
+					{data.length ? data.map((d) => <li key={d.step} className={d.step === step ? 'stpRunning' : d.step < step ? 'stpComplete' : ''}>
 						<a href='#' role='button' aria-current={d.step === step ? 'step' : undefined} onClick={e => {
 							e.preventDefault();
 							onSetStep(d.step);
@@ -60,15 +60,15 @@ const SteppedContent = ({ attributes, useStep, children }) => {
 			<div className='stpStepsWrapper'>
 				{children}
 
-				<div className='sptStepsControls'>
-					<div className='controlsInner'>
-						{1 < step && <button className='docControlBtn prevBtn' title={__('Previous step', 'stepped-content')} onClick={() => onSetStep(step - 1)}>
+				<div className='stpStepsControls'>
+					<div className='stpControlsInner'>
+						{1 < step && <button className='stpControlBtn stpPrevBtn' title={__('Previous step', 'stepped-content')} onClick={() => onSetStep(step - 1)}>
 							{__('Back', 'stepped-content')}
 						</button>}
 
-						{step === data.length && isDoneBtn && <a href={doneHref} className='docControlBtn doneBtn' title={__('Document Complete', 'stepped-content')}>{__('Done', 'stepped-content')}</a>}
+						{step === data.length && isDoneBtn && <a href={doneHref} className='stpControlBtn stpDoneBtn' title={__('Document Complete', 'stepped-content')}>{__('Done', 'stepped-content')}</a>}
 
-						{step < data.length && <button className='docControlBtn nextBtn' title={__('Next step', 'stepped-content')} onClick={() => onSetStep(step + 1)}>
+						{step < data.length && <button className='stpControlBtn stpNextBtn' title={__('Next step', 'stepped-content')} onClick={() => onSetStep(step + 1)}>
 							{__('Next', 'stepped-content')}
 						</button>}
 					</div>
