@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, stepped, documentation, stepped content, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.1.2
+Stable tag: 1.1.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -178,25 +178,18 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 1.1.2 - 31 Dec 2026 =
+= 1.1.1 - 31 Dec 2026 =
+* **Fix:** Text typed into a step can no longer turn into HTML on the page (security).
 * **Fix:** Block colours and background images can no longer add CSS rules to the page (security).
-* **Fix:** Feature Comparison and Our Plugins texts can be translated.
-* **Fix:** The dashboard's data and the editor's pricing link are encoded safely (security hardening).
-* **Fix:** Our Plugins and the pricing link use full admin addresses.
-* **Update:** Rebuilt on the current bpl-tools 3.2.1 release (commit 0d99103), with its security and editor fixes.
-* **Update:** Removed unused Feature Comparison and Pro card styles.
-* **Update:** Each release's GitHub tag holds the full source with a package-lock.json, and the build steps in the readme work as written.
-
-= 1.1.1 - 30 Dec 2026 =
-* **Fix:** Text typed into a step can no longer turn into HTML on the page (security fix).
 * **Fix:** Code and preformatted blocks inside a step keep their line breaks.
+* **Fix:** Feature Comparison and Our Plugins texts can be translated.
+* **Fix:** Dashboard data is encoded safely, and dashboard and pricing links use full admin addresses.
 * **Update:** Front-end CSS classes now start with "stp" (for example stpPrevBtn, stpRunning); update any custom CSS written for the old names.
-* **Update:** The editor's Pro notices use a new icon, and Feature Comparison no longer tags rows as "Pro only".
-* **Update:** New dashboard thumbnail.
+* **Update:** New Pro notice icon and dashboard thumbnail; removed unused Pro styles and "Pro only" tags.
 * **Update:** Deleting the plugin also removes the usage-tracking opt-in data stored on the site.
+* **Update:** Rebuilt on bpl-tools 3.2.1 (commit 0d99103) and Freemius Lite 2.3.5.
 * **Update:** The translation template lists only strings the plugin shows.
-* **Update:** The readme names the right zip file and lists api.freemius.com.
-* **Update:** Shared components updated to bpl-tools 3.2.1 and Freemius Lite 2.3.5.
+* **Update:** The readme names the right zip file, lists api.freemius.com, and its build steps work from the release tag.
 
 = 1.1.0 - 14 Dec 2026 =
 * **New:** Settings page with a "Delete data on uninstall" option, off by default.
@@ -256,7 +249,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js` and `.eslintrc.js`) are public on GitHub:
 
 * **Plugin source code:** [https://github.com/bPlugins/stepped-content-wp](https://github.com/bPlugins/stepped-content-wp)
-* **Source of each release:** every release has a [tag](https://github.com/bPlugins/stepped-content-wp/tags) named after its version number. From 1.1.2 on, the tag that matches the Stable tag above holds the exact source of this version: the shipped files plus `src`, the build tools and `package-lock.json`.
+* **Source of each release:** every release has a [tag](https://github.com/bPlugins/stepped-content-wp/tags) named after its version number. From 1.1.1 on, the tag that matches the Stable tag above holds the exact source of this version: the shipped files plus `src`, the build tools and `package-lock.json`.
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version 3.2.1 at commit [0d99103](https://github.com/bPlugins/bpl-tools/tree/0d99103c0598e52a2886f89d9ed311cb5321bff5) (tag v3.2.1)
 * **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.5](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.5). Its `src` folder holds the source of `vendor/freemius-lite/build`.
 
