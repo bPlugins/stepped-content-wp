@@ -81,31 +81,20 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			version: '1.1.2 - 31 Dec 2026',
+			version: '1.1.1 - 31 Dec 2026',
 			type: 'fix',
 			list: [
+				'<strong>Fix:</strong> Text typed into a step can no longer turn into HTML on the page (security).',
 				'<strong>Fix:</strong> Block colours and background images can no longer add CSS rules to the page (security).',
-				'<strong>Fix:</strong> Feature Comparison and Our Plugins texts can be translated.',
-				'<strong>Fix:</strong> The dashboard\'s data and the editor\'s pricing link are encoded safely (security hardening).',
-				'<strong>Fix:</strong> Our Plugins and the pricing link use full admin addresses.',
-				'<strong>Update:</strong> Rebuilt on the current bpl-tools 3.2.1 release (commit 0d99103), with its security and editor fixes.',
-				'<strong>Update:</strong> Removed unused Feature Comparison and Pro card styles.',
-				'<strong>Update:</strong> Each release\'s GitHub tag holds the full source with a package-lock.json, and the build steps in the readme work as written.'
-			]
-		},
-		{
-			version: '1.1.1 - 30 Dec 2026',
-			type: 'fix',
-			list: [
-				'<strong>Fix:</strong> Text typed into a step can no longer turn into HTML on the page (security fix).',
 				'<strong>Fix:</strong> Code and preformatted blocks inside a step keep their line breaks.',
+				'<strong>Fix:</strong> Feature Comparison and Our Plugins texts can be translated.',
+				'<strong>Fix:</strong> Dashboard data is encoded safely, and dashboard and pricing links use full admin addresses.',
 				'<strong>Update:</strong> Front-end CSS classes now start with "stp" (for example stpPrevBtn, stpRunning); update any custom CSS written for the old names.',
-				'<strong>Update:</strong> The editor\'s Pro notices use a new icon, and Feature Comparison no longer tags rows as "Pro only".',
-				'<strong>Update:</strong> New dashboard thumbnail.',
+				'<strong>Update:</strong> New Pro notice icon and dashboard thumbnail; removed unused Pro styles and "Pro only" tags.',
 				'<strong>Update:</strong> Deleting the plugin also removes the usage-tracking opt-in data stored on the site.',
+				'<strong>Update:</strong> Rebuilt on bpl-tools 3.2.1 (commit 0d99103) and Freemius Lite 2.3.5.',
 				'<strong>Update:</strong> The translation template lists only strings the plugin shows.',
-				'<strong>Update:</strong> The readme names the right zip file and lists api.freemius.com.',
-				'<strong>Update:</strong> Shared components updated to bpl-tools 3.2.1 and Freemius Lite 2.3.5.'
+				'<strong>Update:</strong> The readme names the right zip file, lists api.freemius.com, and its build steps work from the release tag.'
 			]
 		},
 		{
