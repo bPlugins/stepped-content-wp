@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, stepped, documentation, stepped content, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -178,6 +178,15 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.1.2 - 31 Dec 2026 =
+* **Fix:** Block colours and background images can no longer add CSS rules to the page (security).
+* **Fix:** Feature Comparison and Our Plugins texts can be translated.
+* **Fix:** The dashboard's data and the editor's pricing link are encoded safely (security hardening).
+* **Fix:** Our Plugins and the pricing link use full admin addresses.
+* **Update:** Rebuilt on the current bpl-tools 3.2.1 release (commit 0d99103), with its security and editor fixes.
+* **Update:** Removed unused Feature Comparison and Pro card styles.
+* **Update:** Each release's GitHub tag holds the full source with a package-lock.json, and the build steps in the readme work as written.
+
 = 1.1.1 - 30 Dec 2026 =
 * **Fix:** Text typed into a step can no longer turn into HTML on the page (security fix).
 * **Fix:** Code and preformatted blocks inside a step keep their line breaks.
@@ -244,18 +253,18 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Source Code ==
 
-The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `webpack.config.js` and `babel.config.js`) are public on GitHub:
+The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js` and `.eslintrc.js`) are public on GitHub:
 
 * **Plugin source code:** [https://github.com/bPlugins/stepped-content-wp](https://github.com/bPlugins/stepped-content-wp)
-* **Source of each release:** every release from 1.1.0 on has a [tag](https://github.com/bPlugins/stepped-content-wp/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1)
+* **Source of each release:** every release has a [tag](https://github.com/bPlugins/stepped-content-wp/tags) named after its version number. From 1.1.2 on, the tag that matches the Stable tag above holds the exact source of this version: the shipped files plus `src`, the build tools and `package-lock.json`.
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version 3.2.1 at commit [0d99103](https://github.com/bPlugins/bpl-tools/tree/0d99103c0598e52a2886f89d9ed311cb5321bff5) (tag v3.2.1)
 * **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.5](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.5). Its `src` folder holds the source of `vendor/freemius-lite/build`.
 
-To build it yourself, with Node.js 20.19 or later:
+To build it yourself, with Node.js 20.19 or later (tested with 22.14):
 
-1. Download or clone both repositories above, at the tag of this version for the plugin and the named version for `bpl-tools`, and put the `stepped-content` and `bpl-tools` folders side by side in the same parent folder.
-2. In `bpl-tools`, run `npm install --legacy-peer-deps`.
-3. In `stepped-content`, run `npm install`, then `npm run build`.
+1. Download or clone both repositories above, at the tag of this version for the plugin and commit 0d99103 for `bpl-tools`, and put the `stepped-content` and `bpl-tools` folders side by side in the same parent folder.
+2. In `bpl-tools`, run `npm ci --legacy-peer-deps`.
+3. In `stepped-content`, run `npm ci` (it installs the exact versions in `package-lock.json`), then `npm run build`.
 4. The compiled files are written to `build`.
 
 You can also report bugs and contribute on GitHub.
@@ -307,8 +316,8 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 = Libraries bundled into the build =
 These are compiled into the JavaScript in `build/`. Their readable source is in `node_modules` after the build steps under Source Code.
 
-* **React Router (react-router-dom) 7.18:** Page navigation inside the plugin's dashboard, compiled into `build/admin/dashboard.js`. MIT. https://github.com/remix-run/react-router
-* **Immer 11.2.14:** Updates nested block settings in the editor, compiled into `build/index.js`. MIT. https://github.com/immerjs/immer
+* **React Router (react-router-dom) 7.18.8:** Page navigation inside the plugin's dashboard, compiled into `build/admin/dashboard.js`. MIT. https://github.com/remix-run/react-router. 7.18.8 is the newest release that works with the React 18 WordPress provides; React Router 8 needs React 19.
+* **Immer 11.2.26:** Updates nested block settings in the editor, compiled into `build/index.js`. MIT. https://github.com/immerjs/immer
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools

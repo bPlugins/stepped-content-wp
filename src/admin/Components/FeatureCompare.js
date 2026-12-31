@@ -1,5 +1,6 @@
-// Stepped Content's copy of bpl-tools v3.2.1 Admin/FeatureCompare without the "Pro only" row tag: the table's
+// Stepped Content's copy of bpl-tools v3.2.1 (0d99103) Admin/FeatureCompare without the "Pro only" row tag: the table's
 // Free and Pro columns already show which plan has each feature, so the free plugin marks no row as locked.
+// Its strings carry this plugin's text domain (the bpl-tools babel plugin only adds it to files inside bpl-tools).
 import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { createInterpolateElement } from '@wordpress/element';
@@ -7,9 +8,15 @@ import { createInterpolateElement } from '@wordpress/element';
 import Button from '../../../../bpl-tools/Components/Button/Button';
 import SafeHTML from '../../../../bpl-tools/Components/SafeHTML/SafeHTML';
 import { checkoutLinkProps } from '../../../../bpl-tools/Admin/utils/checkout';
-import '../../../../bpl-tools/Admin/FeatureCompare/style.scss';
+import './FeatureCompare.scss';
 
 import { checkCircleIcon, closeIcon, searchIcon } from '../../../../bpl-tools/Admin/utils/icons';
+
+// The plans to compare, each with a features list: a plan may come without features, and the
+// product without plans.
+const getVisiblePlans = (product, planNames) => (Array.isArray(product?.plans) ? product.plans : [])
+	.filter(p => planNames.includes(p?.name))
+	.map(p => ({ ...p, features: Array.isArray(p.features) ? p.features : [] }));
 
 /**
  * Free vs Pro feature comparison table for plan data the plugin bundles (it requests nothing):
@@ -32,15 +39,15 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 
 	useEffect(() => {
 		if (!product?.id) return;
-		const visiblePlans = product?.plans?.filter(p => planNames.includes(p.name)) || [];
+		const visiblePlans = getVisiblePlans(product, planNames);
 		const proPlan = visiblePlans.find(p => p.name !== 'free') || visiblePlans[0] || {};
 		const singlePrices = proPlan?.pricing?.[0];
 
 		if (singlePrices && typeof singlePrices === 'object') {
 			const c = [];
-			if (singlePrices.monthly !== undefined) c.push({ name: 'monthly', label: __('Monthly'), short: __('/mo · billed monthly') });
-			if (singlePrices.annual !== undefined) c.push({ name: 'annual', label: __('Yearly'), short: __('/yr · billed yearly'), isDefault: true });
-			if (singlePrices.lifetime !== undefined) c.push({ name: 'lifetime', label: __('Lifetime'), short: __('one-time') });
+			if (null != singlePrices.monthly) c.push({ name: 'monthly', label: __('Monthly', 'stepped-content'), short: __('/mo · billed monthly', 'stepped-content') });
+			if (null != singlePrices.annual) c.push({ name: 'annual', label: __('Yearly', 'stepped-content'), short: __('/yr · billed yearly', 'stepped-content'), isDefault: true });
+			if (null != singlePrices.lifetime) c.push({ name: 'lifetime', label: __('Lifetime', 'stepped-content'), short: __('one-time', 'stepped-content') });
 			setCycles(c);
 			setCycle(c.find(cc => cc.isDefault)?.name || c[0]?.name || '');
 		} else {
@@ -51,8 +58,9 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 
 	if (!product?.id) return null;
 
-	const visiblePlans = product?.plans?.filter(p => planNames.includes(p.name)) || [];
-	const proPlan = visiblePlans.find(p => p.name !== 'free');
+	const visiblePlans = getVisiblePlans(product, planNames);
+	const paidPlans = visiblePlans.filter(p => p.name !== 'free');
+	const proPlan = paidPlans[0];
 
 	const baseFeatures = visiblePlans[visiblePlans.length - 1]?.features || [];
 	const features = baseFeatures.map(bf => {
@@ -69,7 +77,17 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 		});
 	});
 
+	// Pro includes everything in Free: a feature listed only in the free plan's data is ticked in
+	// every paid column too, not shown as "Not included".
 	const freePlan = visiblePlans.find(p => p.name === 'free');
+	if (freePlan) {
+		const paidPlanIds = visiblePlans.filter(p => p !== freePlan).map(p => p.id);
+		features.forEach(f => {
+			if (f.plans.includes(freePlan.id)) {
+				f.plans = [...new Set([...f.plans, ...paidPlanIds])];
+			}
+		});
+	}
 	features.sort((a, b) => {
 		const aInFree = freePlan ? a.plans?.includes(freePlan.id) : false;
 		const bInFree = freePlan ? b.plans?.includes(freePlan.id) : false;
@@ -85,20 +103,22 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 		if (full > 0) annualSavingsPct = Math.round(((full - annual) / full) * 100);
 	}
 
-	const proOnlyCount = features.filter(f => f.plans.length === 1 && proPlan && f.plans[0] === proPlan.id).length;
+	// Exclusive to Pro: in the Pro plan and not in the free one, however many paid plans have it
+	const isProOnlyFeature = f => freePlan ? (!!proPlan && f.plans.includes(proPlan.id) && !f.plans.includes(freePlan.id)) : (!!proPlan && f.plans.length === 1 && f.plans[0] === proPlan.id);
+	const proOnlyCount = features.filter(isProOnlyFeature).length;
 
 	const q = query.trim().toLowerCase();
-	const filteredFeatures = q ? features.filter(f => f.title.replace(/<[^>]+>/g, '').toLowerCase().includes(q)) : features;
+	const filteredFeatures = q ? features.filter(f => String(f.title ?? '').replace(/<[^>]+>/g, '').toLowerCase().includes(q)) : features;
 
 	const hero = {
-		eyebrow: heroProp?.eyebrow ?? __('Compare'),
-		title: heroProp?.title ?? __('Free vs Pro at a glance'),
+		eyebrow: heroProp?.eyebrow ?? __('Compare', 'stepped-content'),
+		title: heroProp?.title ?? __('Free vs Pro at a glance', 'stepped-content'),
 	};
 
 	const ctaBanner = {
-		title: ctaBannerProp?.title ?? __('Want the Pro features?'),
-		description: ctaBannerProp?.description ?? __('Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee.'),
-		ctaLabel: ctaBannerProp?.ctaLabel ?? __('Get Pro now →'),
+		title: ctaBannerProp?.title ?? __('Want the Pro features?', 'stepped-content'),
+		description: ctaBannerProp?.description ?? __('Upgrade to Pro for the features marked Pro and priority support, backed by a 14-day money-back guarantee.', 'stepped-content'),
+		ctaLabel: ctaBannerProp?.ctaLabel ?? __('Get Pro now →', 'stepped-content'),
 	};
 
 	const currentCycle = cycles.find(c => c.name === cycle);
@@ -110,10 +130,10 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 			<p>
 				{heroProp?.description
 					? heroProp.description
-					: <>{__('See what Pro adds to the free plugin.')}{' '}{createInterpolateElement(
+					: <>{__('See what Pro adds to the free plugin.', 'stepped-content')}{' '}{createInterpolateElement(
 						sprintf(
 							/* translators: %d: Number of Pro-only features. */
-							_n('<strong>%d</strong> feature is exclusive to Pro.', '<strong>%d</strong> features are exclusive to Pro.', proOnlyCount),
+							_n('<strong>%d</strong> feature is exclusive to Pro.', '<strong>%d</strong> features are exclusive to Pro.', proOnlyCount, 'stepped-content'),
 							proOnlyCount
 						),
 						{ strong: <strong /> }
@@ -136,7 +156,7 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 						{c.label}
 						{c.name === 'annual' && annualSavingsPct > 0 && <span className='fcSave'>{sprintf(
 							/* translators: %d: Annual savings percentage. */
-							__('Save %d%%'),
+							__('Save %d%%', 'stepped-content'),
 							annualSavingsPct
 						)}</span>}
 					</button>
@@ -147,10 +167,10 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 		<div className='fcPlans'>
 			{visiblePlans.map(plan => {
 				const isFree = plan.name === 'free';
-				const price = Array.isArray(plan.pricing) ? plan.pricing.find(p => parseInt(p.licenses) === 1)?.[cycle] : '0';
+				const price = Array.isArray(plan.pricing) ? plan.pricing.find(p => parseInt(p.licenses) === 1)?.[cycle] : undefined;
 				const cycleText = currentCycle?.short || '';
-				const freeDesc = planDescriptions?.free ?? __('Free forever — all the essentials to get started.');
-				const proDesc = planDescriptions?.pro ?? __('Everything in Free, plus advanced features and priority support.');
+				const freeDesc = planDescriptions?.free ?? __('Free forever — all the essentials to get started.', 'stepped-content');
+				const proDesc = planDescriptions?.pro ?? __('Everything in Free, plus advanced features and priority support.', 'stepped-content');
 
 				return <div key={plan.id} className={`fcPlan fcPlan${plan.name.charAt(0).toUpperCase() + plan.name.slice(1)}`}>
 					<div className='fcPlanHead'>
@@ -164,8 +184,8 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 						<span className='fcAmt'>{isFree ? '0' : (price || '—')}</span>
 						<span className='fcCyc'>
 							{isFree
-								? __('forever')
-								: cycleText
+								? __('forever', 'stepped-content')
+								: price ? cycleText : ''
 							}
 						</span>
 					</div>
@@ -173,13 +193,13 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 					{isFree
 						? <div className='fcPlanCtaHave' aria-disabled='true'>
 							{checkCircleIcon}
-							{__('You Already Have It')}
+							{__('You Already Have It', 'stepped-content')}
 						</div>
 						: <Button
 							className='fcPlanCta'
 							{...checkoutLinkProps(product_id, plan.id, { licenses: 1, billing_cycle: cycle })}
 						>
-							{__('Get Pro →')}
+							{__('Get Pro →', 'stepped-content')}
 						</Button>
 					}
 				</div>;
@@ -188,17 +208,17 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 
 		<div className='fcTableWrap'>
 			<div className='fcTableHead'>
-				<h2>{__('Feature breakdown')}</h2>
+				<h2>{__('Feature breakdown', 'stepped-content')}</h2>
 
 				<div className='fcSearchBox'>
 					{searchIcon}
 					<input
 						type='text'
-						placeholder={__('Filter features…')}
+						placeholder={__('Filter features…', 'stepped-content')}
 						value={query}
 						onChange={e => setQuery(e.target.value)}
 					/>
-					{query && <button type='button' onClick={() => setQuery('')} aria-label={__('Clear filter')}>×</button>}
+					{query && <button type='button' onClick={() => setQuery('')} aria-label={__('Clear filter', 'stepped-content')}>×</button>}
 				</div>
 			</div>
 
@@ -206,10 +226,10 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 				<table className='fcTable'>
 					<thead>
 						<tr>
-							<th>{__('Feature')}</th>
+							<th>{__('Feature', 'stepped-content')}</th>
 							{visiblePlans.map(p => (
 								<th key={p.id} className={p.name === 'free' ? 'isFreeCol' : 'isProCol'}>
-									{p.name === 'free' ? __('Free') : __('Pro')}
+									{p.name === 'free' ? __('Free', 'stepped-content') : (paidPlans.length > 1 && p.title) || __('Pro', 'stepped-content')}
 								</th>
 							))}
 						</tr>
@@ -218,7 +238,7 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 						{filteredFeatures.length === 0
 							? <tr>
 								<td colSpan={visiblePlans.length + 1} className='fcEmpty'>
-									{__('No features match your search.')}
+									{__('No features match your search.', 'stepped-content')}
 								</td>
 							</tr>
 							: filteredFeatures.map((feature, i) => {
@@ -230,7 +250,7 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 									{visiblePlans.map(plan => {
 										const has = feature.plans?.includes(plan.id);
 										return <td key={plan.id} className={plan.name === 'free' ? 'isFreeCol' : 'isProCol'}>
-											<span className={`fcCell ${has ? 'isCheck' : 'isCross'}`} aria-label={has ? __('Included') : __('Not included')}>
+											<span className={`fcCell ${has ? 'isCheck' : 'isCross'}`} aria-label={has ? __('Included', 'stepped-content') : __('Not included', 'stepped-content')}>
 												{has ? checkCircleIcon : closeIcon}
 											</span>
 										</td>;

@@ -26,10 +26,11 @@
 		"ship": "npm run bundle && git add -A build languages && (git diff --cached --quiet || git commit -m \"Build $(grep -m1 \"Version:\" index.php | sed -E \"s/.*Version: *//\" | tr -d \"\\r \")\") && git push origin development && npm run push:testing"
 	},
 	"dependencies": {
-		"immer": "^11.2.14",
-		"react-router-dom": "^7.18.7"
+		"immer": "^11.2.26",
+		"react-router-dom": "^7.18.8"
 	},
 	"devDependencies": {
+		"@wordpress/babel-plugin-makepot": "^6.53.0",
 		"@wordpress/blob": "^4.36.0",
 		"@wordpress/block-editor": "^14.21.0",
 		"@wordpress/blocks": "^13.10.0",

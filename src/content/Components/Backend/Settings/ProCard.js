@@ -1,10 +1,10 @@
 import { __ } from '@wordpress/i18n';
 
 import Button from '../../../../../../bpl-tools/Components/Button/Button';
-import '../../../../../../bpl-tools/Components/AdvertiseCard/style.scss';
+import './ProCard.scss';
 
 // The free plugin's own Pro card: the same look as the bpl-tools AdvertiseCard, with plain wording and no premium branch
-const ProCard = ({ planLink }) => <div className='bPlAdvertiseCard getPro'>
+const ProCard = ({ planLink }) => <div className='bPlAdvertiseCard'>
 	<h4>{__('Stepped Content Pro', 'stepped-content')}</h4>
 	<p>{__('Pro adds sidebar themes, a show/hide option for the navigation bar and custom button content.', 'stepped-content')}</p>
 

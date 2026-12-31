@@ -81,6 +81,19 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
+			version: '1.1.2 - 31 Dec 2026',
+			type: 'fix',
+			list: [
+				'<strong>Fix:</strong> Block colours and background images can no longer add CSS rules to the page (security).',
+				'<strong>Fix:</strong> Feature Comparison and Our Plugins texts can be translated.',
+				'<strong>Fix:</strong> The dashboard\'s data and the editor\'s pricing link are encoded safely (security hardening).',
+				'<strong>Fix:</strong> Our Plugins and the pricing link use full admin addresses.',
+				'<strong>Update:</strong> Rebuilt on the current bpl-tools 3.2.1 release (commit 0d99103), with its security and editor fixes.',
+				'<strong>Update:</strong> Removed unused Feature Comparison and Pro card styles.',
+				'<strong>Update:</strong> Each release\'s GitHub tag holds the full source with a package-lock.json, and the build steps in the readme work as written.'
+			]
+		},
+		{
 			version: '1.1.1 - 30 Dec 2026',
 			type: 'fix',
 			list: [

@@ -141,7 +141,8 @@ jobs:
           build-dir: ./${{ inputs.slug }}
           slug: ${{ inputs.slug }}
           ignore-warnings: true          # .org review blocks on errors; warnings are advisory
-          exclude-directories: node_modules,tests,.github   # CI-only; not in the zip
+          exclude-directories: node_modules,tests,.github,src   # CI-only or source; not in the zip
+          exclude-files: package.json,package-lock.json,babel.config.js,webpack.config.js,.eslintrc.js,.bpl-tools-ref,phpcs.xml.dist
 
   # ---------------------------------------------------------------------------
   wpcli:

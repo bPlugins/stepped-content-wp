@@ -8,7 +8,8 @@ import Demos from '../../../../bpl-tools/Admin/Demos';
 import Pricing from '../../../../bpl-tools/Admin/Pricing';
 // Local copy without the "Pro only" row tag (see FeatureCompare.js)
 import FeatureCompare from './FeatureCompare';
-import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
+// Local copy so its strings carry this plugin's text domain (see OurPlugins.js)
+import OurPlugins from './OurPlugins';
 import Settings from '../../../../bpl-tools/Admin/Settings';
 
 import Layout from './Layout';

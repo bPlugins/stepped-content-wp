@@ -11,6 +11,9 @@ set -euo pipefail
 
 SHIP=(build includes languages vendor index.php uninstall.php readme.txt)   # keep in sync with package.json "zip"
 CI=(.github tests phpcs.xml.dist)                             # workflows + tests ride along; release.yml strips them from the zip
+# The source and build setup ride along too, so the x.y.z tag holds the exact source of its build/ (readme → Source Code).
+# release.yml strips them from the zip (keep the two lists in sync); package-lock.json is for GitHub only, never shipped.
+SOURCE=(src package.json package-lock.json babel.config.js webpack.config.js .eslintrc.js .bpl-tools-ref)
 SRC_BRANCH=development
 DST_BRANCH=testing
 MAIN_FILE=index.php
@@ -32,6 +35,7 @@ CONST=$(grep -m1 -E "define\( *'[A-Z_]+_VERSION'" "$MAIN_FILE" | grep -oE "'[0-9
 [ -z "$CONST" ] || [ "$CONST" = "$VERSION" ] || { echo "✖ $MAIN_FILE _VERSION define ($CONST) ≠ Version header ($VERSION) — update the define too"; exit 1; }
 [ -f build/index.asset.php ] || { echo "✖ build/ is missing or stale — run: npm run bundle"; exit 1; }
 for p in "${SHIP[@]}"; do [ -e "$p" ] || { echo "✖ Shipping path missing: $p"; exit 1; }; done
+for p in "${SOURCE[@]}"; do git ls-files --error-unmatch "$p" >/dev/null 2>&1 || { echo "✖ Source path not committed: $p"; exit 1; }; done
 
 src_sha=$(git rev-parse --short HEAD)
 git fetch -q origin
@@ -54,7 +58,7 @@ fi
 # (git archive, not cp: untracked or ignored files in the working folder never
 # reach testing, so the tested tree is exactly HEAD)
 find "$WT" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-git archive --format=tar HEAD -- "${SHIP[@]}" "${CI[@]}" | tar -x -C "$WT"
+git archive --format=tar HEAD -- "${SHIP[@]}" "${CI[@]}" "${SOURCE[@]}" | tar -x -C "$WT"
 printf 'node_modules\n*.zip\n.DS_Store\n' > "$WT/.gitignore"   # stripped again from the release zip
 
 cd "$WT"
