@@ -70,7 +70,7 @@ jobs:
           fi
           echo "tags/$VERSION is free on WordPress.org"
 
-      # The tag's tree is already the shipping set; only CI and test files are stripped.
+      # The tag's tree is the shipping set plus CI, tests and the source (bin/push-testing.sh SOURCE); all but the shipping set is stripped.
       - name: Stage distribution tree + zip
         id: dist
         env:
@@ -78,7 +78,10 @@ jobs:
         run: |
           rm -rf dist && mkdir -p "dist/$SLUG"
           rsync -a --exclude='.git' --exclude='.github' --exclude='.gitignore' --exclude='.DS_Store' \
-            --exclude='tests' --exclude='phpcs.xml.dist' "$SLUG/" "dist/$SLUG/"
+            --exclude='tests' --exclude='phpcs.xml.dist' \
+            --exclude='/src' --exclude='/package.json' --exclude='/package-lock.json' --exclude='/babel.config.js' \
+            --exclude='/webpack.config.js' --exclude='/.eslintrc.js' --exclude='/.bpl-tools-ref' \
+            "$SLUG/" "dist/$SLUG/"
           ZIP="$SLUG-$VERSION.zip"
           (cd dist && zip -rq "../$ZIP" "$SLUG")
           echo "zip=$ZIP" >> "$GITHUB_OUTPUT"

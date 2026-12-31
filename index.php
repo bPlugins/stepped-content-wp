@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Stepped Content
  * Description: Seamlessly organize your information into interactive steps.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/stepped-content/
@@ -44,7 +44,7 @@ $stp_pro_is_active = static function () {
 };
 
 if ( ! function_exists( 'stp_fs' ) && ! $stp_pro_is_active() ) {
-	define( 'STP_VERSION', '1.1.1' );
+	define( 'STP_VERSION', '1.1.2' );
 	define( 'STP_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'STP_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -169,7 +169,8 @@ if ( ! function_exists( 'stp_fs' ) && ! $stp_pro_is_active() ) {
 			 * @return void
 			 */
 			public function enqueueBlockEditorAssets() {
-				wp_add_inline_script( 'stp-content-editor-script', 'const stppricingurl = "tools.php?page=stepped-content#/pricing"', 'before' );
+				// A full admin URL, JSON-encoded so it is a safe JavaScript string
+				wp_add_inline_script( 'stp-content-editor-script', 'const stppricingurl = ' . wp_json_encode( admin_url( 'tools.php?page=stepped-content#/pricing' ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
 			}
 
 			/**
@@ -191,7 +192,9 @@ if ( ! function_exists( 'stp_fs' ) && ! $stp_pro_is_active() ) {
 						// Settings page: the saved value and the nonce of its AJAX save
 						'deleteDataOnUninstall' => \STP\Options::deleteDataOnUninstall(),
 						'uninstallNonce' => wp_create_nonce( 'steppedContentSaveUninstallOption' ),
-					]
+					],
+					// < > & ' " become \u escapes, so nothing in the attribute can end it or turn into markup
+					JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
 				);
 				?>
 				<div
